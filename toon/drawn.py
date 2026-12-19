@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import math
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 S = 2                      # 2배로 그린 뒤 줄여서 외곽선을 부드럽게
 W, H = 1080, 1350
@@ -77,6 +77,12 @@ CHARACTERS: dict[str, dict] = {
         "outfit": "cardigan", "top": (120, 100, 70), "inner": (240, 240, 230),
         "pants": (80, 76, 70), "shoes": (40, 36, 34),
     },
+    "coworker": {  # 도윤 회사 동료
+        "skin": (255, 228, 210), "hair": (90, 60, 40), "hair_style": "ponytail",
+        "eyes": "round", "height": 1.0, "lashes": True,
+        "outfit": "cardigan", "top": (230, 200, 120), "inner": (250, 250, 250),
+        "pants": (70, 70, 90), "shoes": (60, 50, 50), "lanyard": True,
+    },
     "academy_kid": {  # 서아 친구
         "skin": (255, 226, 204), "hair": (40, 32, 30), "hair_style": "ponytail",
         "eyes": "round", "height": 0.85,
@@ -85,7 +91,7 @@ CHARACTERS: dict[str, dict] = {
     },
 }
 
-EXTRA_IDS = ["minjun_teen", "minjun_adult", "classmate_boy", "classmate_girl", "teacher", "academy_kid"]
+EXTRA_IDS = ["minjun_teen", "minjun_adult", "coworker", "classmate_boy", "classmate_girl", "teacher", "academy_kid"]
 
 
 def darker(c, k=0.8):
@@ -207,65 +213,81 @@ def _face(d, c, cx, cy, R, expr, flip):
         d.ellipse((sx - R * 0.07, sy - R * 0.04, sx + R * 0.07, sy + R * 0.1), fill=(140, 200, 250))
 
 
-# ---------------------------------------------------------------- 머리카락
+
+# ---------------------------------------------------------------- 머리카락 (마스크 방식)
+def _hair_shapes(st: str, cx: float, cy: float, R: float, fx: float):
+    """(머리카락 전체 영역 그리기 함수, 얼굴이 드러나는 영역 그리기 함수)를 돌려준다.
+    fx: 얼굴 중심 x (옆모습이면 바라보는 쪽으로 이동)."""
+    def base(d):
+        d.ellipse((cx - R * 1.07, cy - R * 1.09, cx + R * 1.07, cy + R * 0.98), fill=255)
+        if st in ("bob", "bob_boy", "wavy"):
+            bottom = {"bob": 0.92, "bob_boy": 0.38, "wavy": 1.0}[st]
+            w = 1.1 if st != "bob_boy" else 1.06
+            d.rounded_rectangle((cx - R * w, cy - R * 0.2, cx + R * w, cy + R * bottom),
+                                radius=int(R * 0.35), fill=255)
+            if st == "wavy":
+                for i in range(-3, 4):
+                    d.ellipse((cx + i * R * 0.33 - R * 0.22, cy + R * 0.82, cx + i * R * 0.33 + R * 0.22, cy + R * 1.16), fill=255)
+
+    def face(d):
+        if st == "two_block":
+            pts = [(fx - R * 0.98, cy - R * 0.05), (fx - R * 0.8, cy - R * 0.32), (fx - R * 0.62, cy - R * 0.2),
+                   (fx - R * 0.42, cy - R * 0.5), (fx - R * 0.2, cy - R * 0.24), (fx + R * 0.02, cy - R * 0.52),
+                   (fx + R * 0.24, cy - R * 0.22), (fx + R * 0.48, cy - R * 0.46), (fx + R * 0.66, cy - R * 0.18),
+                   (fx + R * 0.84, cy - R * 0.34), (fx + R * 0.98, cy - R * 0.05),
+                   (fx + R * 1.2, cy + R * 2), (fx - R * 1.2, cy + R * 2)]
+            d.polygon(pts, fill=0)
+            d.rectangle((cx - R * 2, cy - R * 0.02, cx + R * 2, cy + R * 2), fill=0)
+        elif st == "short":
+            # 오른쪽으로 넘긴 앞머리: 이마선이 왼쪽 위에서 오른쪽 아래로
+            d.polygon([(fx - R * 0.92, cy - R * 0.28), (fx - R * 0.55, cy - R * 0.5), (fx - R * 0.1, cy - R * 0.56),
+                       (fx + R * 0.35, cy - R * 0.44), (fx + R * 0.7, cy - R * 0.22), (fx + R * 0.95, cy + R * 0.02),
+                       (fx + R * 1.3, cy + R * 2), (fx - R * 1.3, cy + R * 2)], fill=0)
+            d.rectangle((cx - R * 2, cy + R * 0.02, cx + R * 2, cy + R * 2), fill=0)
+        elif st == "buzz":
+            d.ellipse((fx - R * 0.98, cy - R * 0.72, fx + R * 0.98, cy + R * 1.6), fill=0)
+            d.rectangle((cx - R * 2, cy - R * 0.1, cx + R * 2, cy + R * 2), fill=0)
+        elif st == "ponytail":
+            d.ellipse((fx - R * 0.94, cy - R * 0.58, fx + R * 0.94, cy + R * 1.5), fill=0)
+            d.rectangle((cx - R * 2, cy + R * 0.05, cx + R * 2, cy + R * 2), fill=0)
+        elif st in ("bob", "bob_boy"):
+            d.rounded_rectangle((fx - R * 0.84, cy - R * 0.3, fx + R * 0.84, cy + R * 1.4), radius=int(R * 0.25), fill=0)
+            d.rectangle((fx - R * 0.66, cy + R * 0.55, fx + R * 0.66, cy + R * 2), fill=0)
+        elif st == "wavy":
+            # 한쪽으로 쓸어 넘긴 앞머리
+            d.polygon([(fx - R * 0.86, cy - R * 0.05), (fx - R * 0.5, cy - R * 0.5), (fx + R * 0.1, cy - R * 0.62),
+                       (fx + R * 0.86, cy - R * 0.2), (fx + R * 0.86, cy + R * 2), (fx - R * 0.86, cy + R * 2)], fill=0)
+            d.rectangle((fx - R * 0.66, cy + R * 0.55, fx + R * 0.66, cy + R * 2), fill=0)
+    return base, face
+
+
+def _hair(base_img: Image.Image, c: dict, cx: float, cy: float, R: float, side: bool, dr: int) -> None:
+    st = c["hair_style"]
+    col = c["hair"]
+    fx = cx + (dr * R * 0.38 if side else 0)
+    pad = int(R * 1.6)
+    x0, y0 = int(cx - pad), int(cy - pad)
+    size = (pad * 2, pad * 2)
+    mask = Image.new("L", size, 0)
+    md = ImageDraw.Draw(mask)
+    base_fn, face_fn = _hair_shapes(st, cx - x0, cy - y0, R, fx - x0)
+    base_fn(md)
+    face_fn(md)
+    outline = mask.filter(ImageFilter.MaxFilter(LW // 2 * 2 + 1))
+    layer = Image.new("RGBA", size, (0, 0, 0, 0))
+    layer.paste(INK + (255,), (0, 0), outline)
+    layer.paste(tuple(col) + (255,), (0, 0), mask)
+    hd = ImageDraw.Draw(layer)
+    hx, hy = cx - x0, cy - y0
+    hd.arc((hx - R * 0.62, hy - R * 0.95, hx + R * 0.05, hy - R * 0.45), 200, 255, fill=WHITE, width=5 * S)
+    if st == "short":  # 가르마 결
+        hd.line([(hx - R * 0.38 + (dr * R * 0.3 if side else 0), hy - R * 0.86), (hx - R * 0.14 + (dr * R * 0.3 if side else 0), hy - R * 0.6)],
+                fill=tuple(int(v * 0.6) for v in col) + (255,) if sum(col) > 150 else (95, 90, 100, 255), width=4 * S)
+    base_img.alpha_composite(layer, (x0, y0))
+
 def _hair_back(d, c, cx, cy, R):
-    col = c["hair"]
-    st = c["hair_style"]
-    if st == "bob":
-        d.rounded_rectangle((cx - R * 1.08, cy - R * 0.6, cx + R * 1.08, cy + R * 0.95), radius=int(R * 0.5),
-                            fill=col, outline=INK, width=LW)
-    elif st == "ponytail":
-        _ellipse(d, cx - R * 0.95, cy - R * 0.35, R * 0.32, R * 0.5, col)
-    elif st == "wavy":
-        for i in range(-3, 4):
-            _ellipse(d, cx + i * R * 0.33, cy + R * 0.85 + abs(i) * -R * 0.05, R * 0.26, R * 0.36, col)
-        d.rounded_rectangle((cx - R * 1.1, cy - R * 0.6, cx + R * 1.1, cy + R * 0.95), radius=int(R * 0.6),
-                            fill=col, outline=INK, width=LW)
-
-
-def _hair_front(d, c, cx, cy, R, side=False):
-    col = c["hair"]
-    st = c["hair_style"]
-    top = cy - R
-    if st == "two_block":
-        pts = [(cx - R * 1.02, cy - R * 0.05), (cx - R * 1.05, cy - R * 0.55), (cx - R * 0.7, cy - R * 1.08),
-               (cx - R * 0.2, cy - R * 1.22), (cx + R * 0.45, cy - R * 1.16), (cx + R * 0.95, cy - R * 0.78),
-               (cx + R * 1.05, cy - R * 0.2), (cx + R * 0.9, cy - R * 0.38), (cx + R * 0.62, cy - R * 0.25),
-               (cx + R * 0.48, cy - R * 0.5), (cx + R * 0.2, cy - R * 0.22), (cx - R * 0.05, cy - R * 0.5),
-               (cx - R * 0.35, cy - R * 0.18), (cx - R * 0.5, cy - R * 0.48), (cx - R * 0.8, cy - R * 0.25)]
-        d.polygon(pts, fill=col, outline=INK, width=LW)
-        # 옆머리 짧게 친 부분
-        for s in (() if side else (-1, 1)):
-            d.rectangle((cx + s * R * 1.0 - R * 0.06, cy - R * 0.25, cx + s * R * 1.0 + R * 0.06, cy + R * 0.1),
-                        fill=darker(c["skin"], 0.75))
-    elif st == "short":  # 짧은 가르마 머리
-        d.chord((cx - R * 1.03, top - R * 0.12, cx + R * 1.03, cy + R * 0.2), 180, 360, fill=col, outline=INK, width=LW)
-        d.polygon([(cx - R * 0.98, cy - R * 0.42), (cx - R * 0.35, cy - R * 0.62), (cx + R * 0.2, cy - R * 0.5),
-                   (cx + R * 0.75, cy - R * 0.25), (cx + R * 1.0, cy - R * 0.05), (cx + R * 1.02, cy - R * 0.45)],
-                  fill=col, outline=INK, width=LW)
-        d.line([(cx - R * 0.35, top + R * 0.02), (cx - R * 0.42, cy - R * 0.58)], fill=darker(col, 0.5) if sum(col) > 200 else (90, 86, 96), width=4 * S)
-    elif st == "bob":
-        d.chord((cx - R * 1.08, top - R * 0.12, cx + R * 1.08, cy + R * 0.5), 180, 360, fill=col, outline=INK, width=LW)
-        d.rectangle((cx - R * 0.95, cy - R * 0.36, cx + R * 0.95, cy - R * 0.18), fill=col)  # 일자 앞머리
-        d.line([(cx - R * 0.95, cy - R * 0.17), (cx + R * 0.95, cy - R * 0.17)], fill=INK, width=LW)
-    elif st == "wavy":
-        d.chord((cx - R * 1.1, top - R * 0.15, cx + R * 1.1, cy + R * 0.55), 180, 360, fill=col, outline=INK, width=LW)
-        d.pieslice((cx - R * 1.2, cy - R * 1.0, cx + R * 0.2, cy + R * 0.3), 270, 360, fill=col)
-        _arc(d, (cx - R * 1.2, cy - R * 1.0, cx + R * 0.2, cy + R * 0.3), 270, 360)
-    elif st == "buzz":
-        d.chord((cx - R * 1.0, top - R * 0.04, cx + R * 1.0, cy + R * 0.1), 180, 360, fill=col, outline=INK, width=LW)
-    elif st == "bob_boy":
-        d.chord((cx - R * 1.06, top - R * 0.12, cx + R * 1.06, cy + R * 0.55), 180, 360, fill=col, outline=INK, width=LW)
-        d.rectangle((cx - R * 0.98, cy - R * 0.32, cx + R * 0.98, cy - R * 0.14), fill=col)
-        d.line([(cx - R * 0.98, cy - R * 0.13), (cx + R * 0.98, cy - R * 0.13)], fill=INK, width=LW)
-        for sd in (() if side else (-1, 1)):
-            d.rectangle((cx + sd * R * 1.0 - R * 0.08, cy - R * 0.3, cx + sd * R * 1.0 + R * 0.08, cy + R * 0.25), fill=col, outline=INK, width=LW // 2)
-    elif st == "ponytail":
-        d.chord((cx - R * 1.05, top - R * 0.1, cx + R * 1.05, cy + R * 0.45), 180, 360, fill=col, outline=INK, width=LW)
-        d.polygon([(cx - R * 0.95, cy - R * 0.35), (cx - R * 0.1, cy - R * 0.55), (cx + R * 0.95, cy - R * 0.3),
-                   (cx + R * 0.98, cy - R * 0.45), (cx - R * 0.95, cy - R * 0.5)], fill=col)
-    # 하이라이트
-    _arc(d, (cx - R * 0.6, top + R * 0.05, cx + R * 0.1, top + R * 0.5), 200, 260, width=5 * S, fill=WHITE)
+    if c["hair_style"] == "ponytail":
+        _ellipse(d, cx - R * 0.98, cy - R * 0.4, R * 0.3, R * 0.46, c["hair"])
 
 
 # ---------------------------------------------------------------- 몸
@@ -373,7 +395,7 @@ def draw_character(base: Image.Image, cid: str, cx: float, ground: float, expr: 
         d.rounded_rectangle((bx - bw, neck + 10 * k, bx + bw, hip + 10 * k), radius=int(40 * k),
                             fill=c["backpack"], outline=INK, width=LW)
 
-    _hair_back(d, c, cx - (dr * R * 0.15 if side else 0), cy, R)
+    _hair_back(d, c, cx - (dr * R * 0.3 if side else 0), cy, R)
 
     # 다리
     if seated and side:
@@ -487,7 +509,8 @@ def draw_character(base: Image.Image, cid: str, cx: float, ground: float, expr: 
     if c.get("earring"):
         ex_ = cx - dr * R * 0.5 if side else cx - R * 1.0
         d.ellipse((ex_ - 6 * S, cy + R * 0.3, ex_ + 6 * S, cy + R * 0.3 + 12 * S), fill=(220, 220, 230), outline=INK, width=2 * S)
-    _hair_front(d, c, cx - (dr * R * 0.22 if side else 0), cy, R, side)
+    _hair(base, c, cx, cy, R, side, dr)
+    d = ImageDraw.Draw(base)
     if side:
         _face_side(d, c, cx, cy, R, expr, dr)
     else:
