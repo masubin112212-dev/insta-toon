@@ -14,9 +14,16 @@ def _ver() -> str:
     return env("IG_API_VERSION", "v26.0")
 
 
+def _base(token: str) -> str:
+    """Instagram 로그인 토큰(IGAA...)은 graph.instagram.com,
+    Facebook 로그인 토큰(EAA...)은 graph.facebook.com 을 쓴다."""
+    return "https://graph.facebook.com" if token.startswith("EAA") else BASE
+
+
 def _call(method: str, path: str, **params) -> dict:
-    params["access_token"] = env("IG_ACCESS_TOKEN")
-    r = requests.request(method, f"{BASE}/{_ver()}/{path}", params=params, timeout=60)
+    token = env("IG_ACCESS_TOKEN")
+    params["access_token"] = token
+    r = requests.request(method, f"{_base(token)}/{_ver()}/{path}", params=params, timeout=60)
     data = r.json()
     if r.status_code >= 400 or "error" in data:
         raise RuntimeError(f"Instagram API 오류 {r.status_code}: {data}")
