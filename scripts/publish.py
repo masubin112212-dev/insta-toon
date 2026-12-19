@@ -55,7 +55,16 @@ def main() -> None:
     ap.add_argument("--issue", type=int, help="이 이슈를 바로 게시")
     ap.add_argument("--max", type=int, default=1, help="한 번에 게시할 최대 편수")
     ap.add_argument("--episode", help="episodes/ 아래 폴더 이름을 바로 게시")
+    ap.add_argument("--approved", action="store_true", help="meta.yaml status 가 '승인'인 회차를 모두 게시")
     args = ap.parse_args()
+    if args.approved:
+        names = sorted(p.parent.name for p in config.EPISODES_DIR.glob("*/meta.yaml")
+                       if config.load_yaml(p).get("status") == "승인")
+        if not names:
+            print("승인된 회차가 없습니다.")
+        for n in names:
+            publish_episode(n)
+        return
     if args.episode:
         publish_episode(args.episode)
         return

@@ -1,16 +1,19 @@
 name: publish
-# 스레드에서 승인하면 Claude 가 이 워크플로를 실행해 인스타에 게시한다
+# 스레드에서 승인된 회차(meta.yaml status: 승인)가 푸시되면 인스타에 게시한다.
 on:
+  push:
+    branches: [main]
+    paths: ["episodes/**/meta.yaml"]
   workflow_dispatch:
     inputs:
       episode:
         description: "게시할 에피소드 폴더 이름 (episodes/ 아래)"
         required: false
         default: ""
-      issue:
-        description: "또는 검수 이슈 번호"
+      check:
+        description: "true 면 게시하지 않고 토큰·계정만 확인"
         required: false
-        default: ""
+        default: "false"
 concurrency: toon-repo
 permissions:
   contents: write
@@ -31,15 +34,18 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyyaml requests pillow pydantic
+      - name: 토큰 확인
+        if: inputs.check == 'true'
+        run: python scripts/check_instagram.py
       - name: 게시
+        if: inputs.check != 'true'
         run: |
           if [ -n "$EPISODE" ]; then python scripts/publish.py --episode "$EPISODE";
-          elif [ -n "$ISSUE" ]; then python scripts/publish.py --issue "$ISSUE";
-          else python scripts/publish.py; fi
+          else python scripts/publish.py --approved; fi
         env:
           EPISODE: ${{ inputs.episode }}
-          ISSUE: ${{ inputs.issue }}
       - name: 게시 기록 커밋
+        if: inputs.check != 'true'
         run: |
           git config user.name "toon-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
