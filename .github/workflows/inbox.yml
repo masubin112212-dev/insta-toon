@@ -1,0 +1,33 @@
+name: inbox
+# 댓글 읽기(기본) 또는 사용자가 승인한 답글 달기. Claude 가 수동 실행.
+on:
+  workflow_dispatch:
+    inputs:
+      reply_comment:
+        description: "답글 달 댓글 ID (비우면 읽기만)"
+        required: false
+      text:
+        description: "답글 내용"
+        required: false
+concurrency: toon-repo
+permissions:
+  contents: read
+jobs:
+  inbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      REPLY_COMMENT: ${{ inputs.reply_comment }}
+      REPLY_TEXT: ${{ inputs.text }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml requests
+      - name: 실행
+        run: |
+          if [ -n "$REPLY_COMMENT" ]; then python scripts/inbox.py --reply-comment "$REPLY_COMMENT" --text "$REPLY_TEXT"
+          else python scripts/inbox.py; fi
