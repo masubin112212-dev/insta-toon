@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-19",
+  "profile": {
+    "id": "17841427150055603",
+    "followers_count": 0,
+    "media_count": 1
+  },
+  "media": [
+    {
+      "id": "18135351190844266",
+      "permalink": "https://www.instagram.com/p/DhHf69hD198/",
+      "timestamp": "2026-12-19T04:44:24+0000",
+      "title": "[전직 일진입니다 1화] 새 팀장님이 내가 괴롭히던 애였다",
+      "reach": null,
+      "errors": [
+        "reach: Instagram API 오류 400: {'error': {'message': '(#10) Application does not have permission for this action', 'code': 10, 't",
+        "views: Instagram API 오류 400: {'error': {'message': '(#10) Application does not have permission for this action', 'code': 10, 't",
+        "saved: Instagram API 오류 400: {'error': {'message': '(#10) Application does not have permission for this action', 'code': 10, 't",
+        "shares: Instagram API 오류 400: {'error': {'message': '(#10) Application does not have permission for this action', 'code': 10, 't",
+        "likes: Instagram API 오류 400: {'error': {'message': '(#10) Application does not have permission for this action', 'code': 10, 't",
+        "comments: Instagram API 오류 400: {'error': {'message': '(#10) Application does not have permission for this action', 'code': 10, 't",
+        "total_interactions: Instagram API 오류 400: {'error': {'message': '(#10) Application does not have permission for this action', 'code': 10, 't"
+      ],
+      "views": null,
+      "saved": null,
+      "shares": null,
+      "likes": null,
+      "comments": null,
+      "total_interactions": null
+    }
+  ]
+}
