@@ -14,11 +14,12 @@ METRICS = ["reach", "views", "saved", "shares", "likes", "comments", "total_inte
 
 def main() -> None:
     uid = env("IG_USER_ID")
-    media = instagram._call("GET", f"{uid}/media", fields="id,caption,permalink,timestamp,media_type", limit=25)
+    media = instagram._call("GET", f"{uid}/media", fields="id,caption,permalink,timestamp,media_type,like_count,comments_count", limit=25)
     rows = []
     for m in media.get("data", []):
         row = {"id": m["id"], "permalink": m.get("permalink"), "timestamp": m.get("timestamp"),
-               "title": (m.get("caption") or "").split("\n")[0][:80]}
+               "title": (m.get("caption") or "").split("\n")[0][:80],
+               "like_count": m.get("like_count"), "comments_count": m.get("comments_count")}
         for metric in METRICS:  # 지원 안 되는 지표가 섞여도 나머지는 받도록 하나씩 요청
             try:
                 r = instagram._call("GET", f"{m['id']}/insights", metric=metric)
@@ -37,7 +38,7 @@ def main() -> None:
     out.write_text(json.dumps({"date": today, "profile": prof if rows else {}, "media": rows},
                               ensure_ascii=False, indent=2), encoding="utf-8")
     for r in rows:
-        print(r["title"], {k: r.get(k) for k in METRICS})
+        print(r["title"], {k: r.get(k) for k in METRICS + ["like_count", "comments_count"]})
 
 
 if __name__ == "__main__":
