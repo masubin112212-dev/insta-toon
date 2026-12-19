@@ -1,0 +1,48 @@
+name: publish
+# 스레드에서 승인하면 Claude 가 이 워크플로를 실행해 인스타에 게시한다
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "게시할 에피소드 폴더 이름 (episodes/ 아래)"
+        required: false
+        default: ""
+      issue:
+        description: "또는 검수 이슈 번호"
+        required: false
+        default: ""
+concurrency: toon-repo
+permissions:
+  contents: write
+  issues: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IMAGES_REPO: ${{ vars.IMAGES_REPO }}
+      IMAGES_REPO_TOKEN: ${{ secrets.IMAGES_REPO_TOKEN }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml requests pillow pydantic
+      - name: 게시
+        run: |
+          if [ -n "$EPISODE" ]; then python scripts/publish.py --episode "$EPISODE";
+          elif [ -n "$ISSUE" ]; then python scripts/publish.py --issue "$ISSUE";
+          else python scripts/publish.py; fi
+        env:
+          EPISODE: ${{ inputs.episode }}
+          ISSUE: ${{ inputs.issue }}
+      - name: 게시 기록 커밋
+        run: |
+          git config user.name "toon-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "publish: 게시 기록"
+          git pull --rebase -q && git push -q

@@ -1,0 +1,29 @@
+# 캐릭터 바이블. ref 는 고정 레퍼런스 이미지 경로 (/pick 명령으로 자동 설정됨)
+doyun_teen:
+  name: "도윤 (고2 시절)"
+  look: >-
+    17-year-old Korean boy, messy black two-block haircut, sharp narrow eyes,
+    school uniform with blazer worn open and loosened red tie, white sneakers, silver ear stud on left ear
+  personality: "허세 가득, 무리의 중심, 속으로는 불안"
+  ref: null
+doyun_adult:
+  name: "도윤 (현재, 30세)"
+  look: >-
+    30-year-old Korean man, short neat black hair, same narrow eyes, tired smile,
+    navy office cardigan over white shirt, lanyard ID badge, small silver ear stud on left ear
+  personality: "담담하고 자조적, 과거를 후회"
+  ref: null
+seoa:
+  name: "서아 (초6)"
+  look: >-
+    12-year-old Korean girl, black bob haircut with straight bangs, round glasses,
+    oversized mint hoodie, huge navy backpack, dark circles under eyes
+  personality: "똑똑하고 시니컬, 가끔 아이다운 엉뚱함"
+  ref: null
+seoa_mom:
+  name: "서아 엄마"
+  look: >-
+    early-40s Korean woman, shoulder-length wavy brown hair, beige trench coat,
+    smartphone always in hand, minimal makeup, determined eyebrows
+  personality: "열정적이지만 서아를 진심으로 걱정함"
+  ref: null

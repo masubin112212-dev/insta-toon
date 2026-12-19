@@ -1,0 +1,7 @@
+google-genai>=1.30
+anthropic>=2.23   # 유료 구성에서만 사용
+fal-client>=0.7   # 유료 구성에서만 사용
+pillow>=11
+pyyaml>=6
+requests>=2.32
+pydantic>=2.7

@@ -1,0 +1,55 @@
+# 채널 전체 설정
+channel:
+  name: "남의 인생 썰"          # 인스타 프로필 이름 후보 (README 참고)
+  handle: "@nameui_ssul"        # 실제 만든 계정 아이디로 바꾸세요
+  tagline: "당신이 몰랐던 남의 인생, 제보 받아 그립니다"
+  submit_cta: "당신의 썰도 DM으로 제보해주세요 (익명 보장)"
+
+schedule:
+  panels_min: 6
+  panels_max: 8
+  candidates_per_panel: 2     # 컷마다 만들 후보 수 (QA가 고름)
+
+models:
+  # 무료 구성: gemini + cloudflare / 유료 구성: claude + fal
+  llm_provider: "gemini"                 # gemini(무료) | claude(유료, 대본 품질↑)
+  gemini: "gemini-2.5-flash"
+  claude: "claude-opus-5-5"
+  image_provider: "cloudflare"           # cloudflare(무료, 하루 약 40장) | fal(유료, 품질↑)
+  cloudflare_image: "@cf/black-forest-labs/flux-2-klein-4b"
+  image_edit: "fal-ai/flux-2-pro/edit"
+  image_t2i: "fal-ai/flux-2-pro"
+
+# 게시할 이미지를 올릴 공개 위치
+#   repo   : 이 저장소가 공개일 때 커밋된 이미지를 그대로 사용 (기본, 추가 설정 없음)
+#   github : 별도 공개 저장소 IMAGES_REPO 사용 / fal : fal.ai 스토리지
+hosting: "repo"
+
+style: >-
+  Korean Instagram webtoon style, clean thick black outlines, flat pastel colors,
+  simple cute proportions (about 3 heads tall), minimal shading, soft plain background,
+  expressive faces, no text, no letters, no speech bubbles, no watermark.
+  Leave the top 25% of the frame as plain empty background.
+
+# 시리즈를 순서대로 돌아가며 연재합니다. enabled: false 로 끌 수 있어요.
+series:
+  - id: ex_iljin
+    title: "전직 일진입니다"
+    pitch: >-
+      서른 살 회사원 도윤이 고등학교 시절 '일진'이던 자신을 돌아보는 고백 썰.
+      그때는 멋있다고 믿었던 일들이 지금 보면 얼마나 유치하고 상처였는지,
+      피해자에게 사과하지 못한 후회와 현재의 삶을 담담하고 웃프게 그린다.
+    rules: >-
+      폭력·괴롭힘을 미화하거나 따라 하고 싶게 그리지 않는다. 결과와 후회를 반드시 보여준다.
+      구체적 폭행 장면 묘사는 피하고 암시로 처리한다.
+    characters: [doyun_teen, doyun_adult]
+    enabled: true
+  - id: daechi_kids
+    title: "대치동 키즈 생존기"
+    pitch: >-
+      학원 7개를 다니는 초등학교 6학년 서아의 하루. 레벨테스트, 엄마들 단톡방,
+      편의점 저녁, 밤 10시 셔틀버스 같은 대치동 일상을 아이의 시선으로 웃프게 그린다.
+    rules: >-
+      실존 학원·학교 이름을 쓰지 않는다. 특정 집단을 조롱하기보다 공감과 풍자의 톤을 유지한다.
+    characters: [seoa, seoa_mom]
+    enabled: true
