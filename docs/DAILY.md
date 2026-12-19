@@ -43,6 +43,10 @@ python scripts/build_episode.py drafts/<파일>.json
 - 스레드에 `preview.jpg` 와 각 `slide_XX.jpg`, `caption.txt` 내용을 보내고 승인 여부를 묻는다.
 
 ## 5. 승인 후 게시
-- 사용자가 승인하면: 저장소에 커밋·푸시 → `gh api -X POST repos/<owner>/insta-toon/actions/workflows/publish.yml/dispatches -f ref=main -f inputs[episode]=<폴더명>`
-- 워크플로 결과(게시 링크)를 확인해 스레드에 알린다.
+- 사용자가 승인하면 (본문을 고쳐 보내면 그 본문으로 caption.txt 교체):
+  1. `episodes/<폴더>/meta.yaml` 의 status 를 `승인` 으로 바꾼다.
+  2. 저장소 클론(`/home/user/insta-toon`, 없으면 다시 clone)에 그 회차 폴더와 `data/state.yaml` 을 복사해 커밋·푸시한다.
+  3. 푸시되면 `publish` 워크플로가 자동으로 게시한다. 1~2분 뒤 실행 로그에서 "게시 완료: <링크>" 를 확인해 스레드에 알린다.
+  4. 프로젝트 폴더의 meta.yaml 도 status `게시완료` 와 url 로 갱신한다.
+- 캡션에는 창작/제보 안내 문구나 DM 제보 문구를 넣지 않는다 (사용자 요청). 형식: `[시리즈 N화] 제목` + 본문 + 해시태그.
 - 수정 요청이면 고쳐서 다시 보여준다. 반려면 meta.yaml status 를 "반려" 로.
