@@ -66,10 +66,8 @@ def main() -> None:
         sheet.paste(t, ((i % cols) * 360, (i // cols) * 450))
     sheet.save(out / "preview.jpg", quality=85)
 
-    label = "창작 썰입니다." if ep.get("source", "original") == "original" else "제보를 바탕으로 각색했습니다."
     caption = (f"[{s['title']} {ep_no}화] {ep['title']}\n\n{ep['caption']}\n\n"
-               f"※ {label} 등장인물과 장소는 재구성했어요.\n{ch['channel']['submit_cta']}\n\n"
-               + " ".join(ep["hashtags"]))
+               + " ".join(ep["hashtags"]))  # 창작/제보 안내 문구는 넣지 않음 (사용자 요청)
     (out / "caption.txt").write_text(caption, encoding="utf-8")
     (out / "script.json").write_text(json.dumps(ep, ensure_ascii=False, indent=2), encoding="utf-8")
     config.save_yaml(out / "meta.yaml", {"series_id": s["id"], "series_title": s["title"], "episode": ep_no,

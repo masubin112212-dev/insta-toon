@@ -1,0 +1,183 @@
+{
+  "series_id": "ex_iljin",
+  "title": "새 팀장님이 내가 괴롭히던 애였다",
+  "hook": "13년 만에 갑을이 바뀌었다",
+  "source": "original",
+  "cover_panel": 6,
+  "panels": [
+    {
+      "background": "office",
+      "cast": [
+        {
+          "id": "doyun_adult",
+          "expression": "tired",
+          "pose": "desk",
+          "x": 0.3
+        },
+        {
+          "id": "coworker",
+          "expression": "smile",
+          "pose": "stand",
+          "x": 0.72,
+          "flip": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narration",
+          "text": "서른 살, 평범한 회사원 도윤."
+        },
+        {
+          "speaker": "coworker",
+          "text": "오늘 새 팀장님 오신대요!"
+        }
+      ]
+    },
+    {
+      "background": "office",
+      "cast": [
+        {
+          "id": "doyun_adult",
+          "expression": "neutral",
+          "pose": "stand",
+          "view": "side",
+          "x": 0.28
+        },
+        {
+          "id": "minjun_adult",
+          "expression": "smile",
+          "pose": "stand",
+          "x": 0.7
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "minjun_adult",
+          "text": "안녕하세요. 김민준입니다."
+        }
+      ]
+    },
+    {
+      "background": "office",
+      "cast": [
+        {
+          "id": "doyun_adult",
+          "expression": "shocked",
+          "pose": "stand",
+          "x": 0.5,
+          "scale": 1.5
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "doyun_adult",
+          "text": "(김…민준? 설마 그 민준이?)"
+        }
+      ]
+    },
+    {
+      "background": "classroom",
+      "cast": [
+        {
+          "id": "minjun_teen",
+          "expression": "sad",
+          "pose": "desk",
+          "x": 0.3
+        },
+        {
+          "id": "doyun_teen",
+          "expression": "smirk",
+          "pose": "point",
+          "x": 0.7,
+          "flip": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narration",
+          "text": "13년 전, 고2 교실"
+        },
+        {
+          "speaker": "doyun_teen",
+          "text": "야 안경, 빵 좀. 돈은 나중에~"
+        }
+      ]
+    },
+    {
+      "background": "hallway",
+      "cast": [
+        {
+          "id": "minjun_teen",
+          "expression": "sad",
+          "pose": "stand",
+          "view": "side",
+          "x": 0.5
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narration",
+          "text": "그 '나중에'는 한 번도 오지 않았다."
+        }
+      ]
+    },
+    {
+      "background": "office",
+      "cast": [
+        {
+          "id": "doyun_adult",
+          "expression": "shocked",
+          "pose": "stand",
+          "view": "side",
+          "x": 0.28
+        },
+        {
+          "id": "minjun_adult",
+          "expression": "smirk",
+          "pose": "arms_crossed",
+          "x": 0.7
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "minjun_adult",
+          "text": "도윤 씨, 우리 구면이죠?"
+        }
+      ]
+    },
+    {
+      "background": "office",
+      "cast": [
+        {
+          "id": "doyun_adult",
+          "expression": "cry",
+          "pose": "desk",
+          "x": 0.5
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "doyun_adult",
+          "text": "(망했다…)"
+        },
+        {
+          "speaker": "narration",
+          "text": "2화에서 계속"
+        }
+      ]
+    }
+  ],
+  "caption": "13년 전 내가 빵셔틀 시키던 그 애가, 오늘부터 내 팀장님이 됐습니다. 그때는 장난이라고 생각했던 일, 상대는 기억하고 있을까요? 도윤의 회사 생활은 어떻게 될지, 2화가 궁금하면 저장해두세요.",
+  "hashtags": [
+    "#썰툰",
+    "#인스타툰",
+    "#전직일진입니다",
+    "#학창시절",
+    "#직장인공감",
+    "#공감툰",
+    "#남의인생썰",
+    "#팀장님",
+    "#인생역전",
+    "#웹툰추천"
+  ]
+}
