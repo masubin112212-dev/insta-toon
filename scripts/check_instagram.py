@@ -27,3 +27,11 @@ if tok.startswith("EAA"):
     when = "만료 없음" if not exp else dt.datetime.fromtimestamp(exp, dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M KST")
     print(f"토큰 종류: {r.get('type')}, 만료: {when}, 유효: {r.get('is_valid')}")
     print(f"권한: {', '.join(r.get('scopes', []))}")
+
+if tok.startswith("EAA"):
+    try:
+        perms = instagram._call("GET", "me/permissions")
+        granted = [p["permission"] for p in perms.get("data", []) if p.get("status") == "granted"]
+        print(f"허용된 권한: {', '.join(granted)}")
+    except Exception as e:  # noqa: BLE001
+        print(f"권한 목록 확인 실패: {str(e)[:200]}")
