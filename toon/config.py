@@ -42,8 +42,10 @@ def save_state(data: dict) -> None:
 
 
 def env(name: str, default: str | None = None) -> str:
-    value = os.environ.get(name, default)
-    if value is None:
+    value = os.environ.get(name) or default
+    if value is not None:
+        value = value.strip().strip('"').strip("'")
+    if not value:
         raise SystemExit(f"환경 변수 {name} 가 없습니다. GitHub Secrets 에 등록했는지 확인하세요.")
     return value
 
