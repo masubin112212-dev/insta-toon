@@ -1,0 +1,242 @@
+{
+  "series_id": "daechi_kids",
+  "title": "초6인데 퇴근이 밤 10시입니다",
+  "hook": "학원 7개 도는 열세 살의 하루",
+  "source": "original",
+  "cover_panel": 6,
+  "panels": [
+    {
+      "background": "home",
+      "cast": [
+        {
+          "id": "seoa",
+          "expression": "tired",
+          "pose": "sit",
+          "x": 0.3
+        },
+        {
+          "id": "seoa_mom",
+          "expression": "smile",
+          "pose": "phone",
+          "x": 0.7,
+          "flip": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narration",
+          "text": "오전 7시, 초6 서아의 하루가 시작된다."
+        },
+        {
+          "speaker": "seoa_mom",
+          "text": "오늘 영어 레벨테스트인 거 알지?"
+        }
+      ]
+    },
+    {
+      "background": "classroom",
+      "cast": [
+        {
+          "id": "seoa",
+          "expression": "tired",
+          "pose": "desk",
+          "x": 0.3
+        },
+        {
+          "id": "classmate_girl",
+          "expression": "smile",
+          "pose": "stand",
+          "x": 0.7,
+          "flip": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "classmate_girl",
+          "text": "서아야 끝나고 놀이터 가자!"
+        },
+        {
+          "speaker": "seoa",
+          "text": "나 오늘 학원 7개야…"
+        }
+      ]
+    },
+    {
+      "background": "academy_room",
+      "cast": [
+        {
+          "id": "seoa",
+          "expression": "shocked",
+          "pose": "desk",
+          "x": 0.3
+        },
+        {
+          "id": "teacher",
+          "expression": "neutral",
+          "pose": "point",
+          "x": 0.7,
+          "flip": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "teacher",
+          "text": "레벨테스트 결과… 한 단계 아래 반이에요."
+        },
+        {
+          "speaker": "seoa",
+          "text": "(엄마한테 뭐라고 하지)"
+        }
+      ]
+    },
+    {
+      "background": "store",
+      "cast": [
+        {
+          "id": "seoa",
+          "expression": "sad",
+          "pose": "sit",
+          "view": "side",
+          "x": 0.3
+        },
+        {
+          "id": "academy_kid",
+          "expression": "neutral",
+          "pose": "sit",
+          "view": "side",
+          "x": 0.7,
+          "flip": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narration",
+          "text": "저녁 6시, 편의점. 오늘 저녁은 삼각김밥."
+        },
+        {
+          "speaker": "academy_kid",
+          "text": "너 몇 반 됐어?"
+        },
+        {
+          "speaker": "seoa",
+          "text": "…말하기 싫어."
+        }
+      ]
+    },
+    {
+      "background": "home",
+      "cast": [
+        {
+          "id": "seoa_mom",
+          "expression": "shocked",
+          "pose": "phone",
+          "x": 0.5,
+          "scale": 1.5
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narration",
+          "text": "같은 시각, 엄마들 단톡방"
+        },
+        {
+          "speaker": "seoa_mom",
+          "text": "(옆집 애는 벌써 고등 수학을…?)"
+        }
+      ]
+    },
+    {
+      "background": "academy_night",
+      "cast": [
+        {
+          "id": "seoa",
+          "expression": "tired",
+          "pose": "stand",
+          "view": "side",
+          "x": 0.3
+        },
+        {
+          "id": "academy_kid",
+          "expression": "sad",
+          "pose": "stand",
+          "view": "side",
+          "x": 0.7,
+          "flip": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narration",
+          "text": "밤 10시, 셔틀버스를 기다리며"
+        },
+        {
+          "speaker": "academy_kid",
+          "text": "우리 어른 되면 학원 안 가도 돼?"
+        },
+        {
+          "speaker": "seoa",
+          "text": "어른은 회사 간대."
+        }
+      ]
+    },
+    {
+      "background": "home",
+      "cast": [
+        {
+          "id": "seoa",
+          "expression": "tired",
+          "pose": "stand",
+          "x": 0.3
+        },
+        {
+          "id": "seoa_mom",
+          "expression": "smile",
+          "pose": "stand",
+          "x": 0.7,
+          "flip": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "seoa_mom",
+          "text": "서아야~ 다음 달부터 수학 하나 더 하자!"
+        },
+        {
+          "speaker": "seoa",
+          "text": "…응."
+        }
+      ]
+    },
+    {
+      "background": "home",
+      "cast": [
+        {
+          "id": "seoa",
+          "expression": "tired",
+          "pose": "stand",
+          "x": 0.5,
+          "scale": 1.5
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narration",
+          "text": "열세 살 서아의 퇴근은 오늘도 밤 10시다."
+        }
+      ]
+    }
+  ],
+  "caption": "학원 7개, 레벨테스트, 편의점 저녁, 밤 10시 셔틀버스.\n초6 서아의 하루는 웬만한 직장인보다 깁니다.\n오늘 레벨테스트 결과는 엄마에게 말할 수 있을까요?\n학원 뺑뺑이 돌던 그 시절이 생각난다면 저장하고 친구에게 공유해주세요.",
+  "hashtags": [
+    "#썰툰",
+    "#인스타툰",
+    "#대치동키즈생존기",
+    "#대치동",
+    "#학원",
+    "#초등학생",
+    "#교육열",
+    "#공감툰",
+    "#남의인생썰",
+    "#웹툰추천"
+  ]
+}
