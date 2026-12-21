@@ -1,0 +1,202 @@
+{
+  "series_id": "ex_iljin",
+  "title": "팀장님이 내 책상에 빵을 두고 갔다",
+  "hook": "이건 복수일까, 화해일까",
+  "source": "original",
+  "cover_panel": 6,
+  "panels": [
+    {
+      "background": "office",
+      "cast": [
+        {
+          "id": "doyun_adult",
+          "expression": "tired",
+          "pose": "desk",
+          "x": 0.5
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narration",
+          "text": "민준이 팀장으로 온 지 일주일."
+        },
+        {
+          "speaker": "doyun_adult",
+          "text": "(아직 사과 한마디도 못 했다)"
+        }
+      ]
+    },
+    {
+      "background": "office",
+      "cast": [
+        {
+          "id": "doyun_adult",
+          "expression": "shocked",
+          "pose": "desk",
+          "x": 0.3
+        },
+        {
+          "id": "minjun_adult",
+          "expression": "angry",
+          "pose": "stand",
+          "x": 0.7,
+          "flip": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "minjun_adult",
+          "text": "도윤 씨, 이 보고서 다시 해 오세요."
+        },
+        {
+          "speaker": "doyun_adult",
+          "text": "네… 넵!"
+        }
+      ]
+    },
+    {
+      "background": "office",
+      "cast": [
+        {
+          "id": "doyun_adult",
+          "expression": "sad",
+          "pose": "desk",
+          "x": 0.3
+        },
+        {
+          "id": "coworker",
+          "expression": "smirk",
+          "pose": "stand",
+          "x": 0.7,
+          "flip": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "coworker",
+          "text": "팀장님, 도윤 씨한테만 유독 깐깐하시네~"
+        },
+        {
+          "speaker": "doyun_adult",
+          "text": "…그럴 만하죠."
+        }
+      ]
+    },
+    {
+      "background": "hallway",
+      "cast": [
+        {
+          "id": "minjun_teen",
+          "expression": "sad",
+          "pose": "stand",
+          "view": "side",
+          "x": 0.3
+        },
+        {
+          "id": "doyun_teen",
+          "expression": "smirk",
+          "pose": "arms_crossed",
+          "view": "side",
+          "x": 0.7,
+          "flip": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narration",
+          "text": "고2 때 나는 민준이 책상에 빈 빵 봉지만 남겼다."
+        },
+        {
+          "speaker": "doyun_teen",
+          "text": "다 먹었다~ 치워라?"
+        }
+      ]
+    },
+    {
+      "background": "office",
+      "cast": [
+        {
+          "id": "doyun_adult",
+          "expression": "shocked",
+          "pose": "desk",
+          "x": 0.5,
+          "scale": 1.5
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narration",
+          "text": "다음 날 아침, 내 책상 위에"
+        },
+        {
+          "speaker": "doyun_adult",
+          "text": "(…빵?)"
+        }
+      ]
+    },
+    {
+      "background": "office",
+      "cast": [
+        {
+          "id": "doyun_adult",
+          "expression": "shocked",
+          "pose": "stand",
+          "view": "side",
+          "x": 0.3
+        },
+        {
+          "id": "minjun_adult",
+          "expression": "smile",
+          "pose": "stand",
+          "view": "side",
+          "x": 0.7,
+          "flip": true
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "minjun_adult",
+          "text": "드세요. 돈은 나중에 주시고요."
+        },
+        {
+          "speaker": "doyun_adult",
+          "text": "팀장님, 저 그때…"
+        }
+      ]
+    },
+    {
+      "background": "office",
+      "cast": [
+        {
+          "id": "minjun_adult",
+          "expression": "smirk",
+          "pose": "arms_crossed",
+          "x": 0.5
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "minjun_adult",
+          "text": "농담이에요. 점심 때 얘기해요."
+        },
+        {
+          "speaker": "narration",
+          "text": "이건 복수일까, 화해일까. 3화에서 계속"
+        }
+      ]
+    }
+  ],
+  "caption": "13년 전 빵셔틀을 시키던 그 애가 이제는 내 책상에 빵을 두고 갑니다.\n'돈은 나중에'라는 말, 그때 제가 하던 말이었어요.\n민준 팀장의 빵은 복수일까요, 화해일까요?\n여러분 생각을 댓글로 남겨주시고, 3화가 궁금하면 저장해두세요.",
+  "hashtags": [
+    "#썰툰",
+    "#인스타툰",
+    "#전직일진입니다",
+    "#학창시절",
+    "#직장인공감",
+    "#공감툰",
+    "#남의인생썰",
+    "#팀장님",
+    "#사과",
+    "#웹툰추천"
+  ]
+}
