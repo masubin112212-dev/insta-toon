@@ -66,6 +66,8 @@ def main() -> None:
     if v2:
         cp, ci = ep.get("cover", [1, 1])
         cover_panel = dict(ep["pages"][cp - 1]["panels"][ci - 1], **ep.get("cover_override", {}))
+        if ep.get("cover_line"):
+            cover_panel["cover_lines"] = [ep["cover_line"]]
         slides = [comic.render_cover(cover_panel, s["title"], ep_no, ep["title"], ep["hook"], seed=ep_no)]
         slides += [comic.render_page(pg, seed=ep_no * 100 + i) for i, pg in enumerate(ep["pages"])]
         slides.append(comic.render_outro(ch["channel"], ep.get("teaser")))

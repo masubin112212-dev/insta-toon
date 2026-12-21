@@ -403,7 +403,8 @@ def render_page(page: dict, seed: int = 0) -> Image.Image:
 def render_cover(panel: dict, series_title: str, ep_no: int, title: str, hook: str, seed: int = 0) -> Image.Image:
     canvas = Image.new("RGB", (W, H), PAGE)
     art_h = 900
-    img = render_panel(dict(panel, lines=[]), W, art_h, seed=seed)
+    # 표지는 가장 감정이 센 컷 + 핵심 대사 한 줄 (레퍼런스 피드백 2026-12-22)
+    img = render_panel(dict(panel, lines=panel.get("cover_lines", [])), W, art_h, seed=seed)
     canvas.paste(img, (0, 0))
     d = ImageDraw.Draw(canvas)
     d.line([(0, art_h), (W, art_h)], fill=INK, width=6)
