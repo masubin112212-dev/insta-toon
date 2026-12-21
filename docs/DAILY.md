@@ -2,8 +2,14 @@
 
 매일 아침 예약 작업이 이 절차를 실행합니다. 그림은 `toon/drawn.py` 가 코드로 그리며 외부 API 를 쓰지 않습니다.
 
+## 0. 매일 레퍼런스 피드백 (당분간 매일)
+- 웹 검색으로 인기 인스타툰·썰툰을 1~2개 새로 조사한다. 이미 본 계정은 `docs/REFERENCE_LOG.md` 에서 확인하고 겹치지 않게 고른다.
+- 연출, 구성, 대사, 그림 중 오늘 회차에 바로 쓸 개선점 1~2개를 정한다. 코드(`toon/comic.py`, `toon/drawn.py`)나 대본 원칙에 반영한다. 그림과 캐릭터를 베끼지 말고 원칙만 가져온다.
+- `docs/REFERENCE_LOG.md` 에 날짜, 레퍼런스, 배운 점, 반영한 점을 적는다. 바뀐 코드는 저장소에도 커밋한다.
+- 검수 요청 메시지에 "오늘의 레퍼런스 피드백"을 2~3줄로 함께 보고한다.
+
 ## 1. 회차 정하기
-- `data/state.yaml` 의 `next_series_index` 로 `config/channel.yaml` 의 enabled 시리즈를 순서대로 돌린다.
+- `data/state.yaml` 의 `next_series_index` 로 `config/channel.yaml` 의 enabled 시리즈를 순서대로 돌린다 (전직 일진, 대치동 키즈, 막장 연애, 회사 빌런). 소재는 매번 달라지게 한다.
 - `submissions/<시리즈 id>/*.md` 에 제보가 있으면 가장 오래된 것을 각색하고 `source: "submission"`, 다 쓴 제보는 `submissions/used/` 로 옮긴다.
 - `data/state.yaml` 의 `titles` 와 `episodes/*/script.json` 을 읽어 이전 회차와 이어지게(연재물이면 다음 화) 쓴다.
 

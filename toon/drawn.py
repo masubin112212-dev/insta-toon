@@ -18,7 +18,7 @@ LW = 7 * S                 # 기본 외곽선 두께
 EXPRESSIONS = ["neutral", "smile", "smirk", "angry", "sad", "shocked", "tired", "cry"]
 POSES = ["stand", "point", "shrug", "arms_crossed", "sit", "desk", "phone"]
 VIEWS = ["front", "side"]
-BACKGROUNDS = ["classroom", "hallway", "office", "academy_room", "academy_night", "store", "home", "plain"]
+BACKGROUNDS = ["classroom", "hallway", "office", "academy_room", "academy_night", "store", "home", "cafe", "street_night", "plain"]
 
 # ---------------------------------------------------------------- 캐릭터 정의
 CHARACTERS: dict[str, dict] = {
@@ -88,6 +88,38 @@ CHARACTERS: dict[str, dict] = {
         "eyes": "round", "height": 0.85,
         "outfit": "hoodie", "top": (250, 190, 200), "pants": (80, 80, 100), "shoes": (250, 250, 250),
         "backpack": (240, 170, 60),
+    },
+    # ---- 막장 연애 시리즈
+    "jiwoo": {  # 28살 주인공
+        "skin": (255, 228, 210), "hair": (58, 40, 36), "hair_style": "wavy",
+        "eyes": "round", "height": 1.0, "lashes": True,
+        "outfit": "cardigan", "top": (246, 176, 186), "inner": (255, 255, 255),
+        "pants": (80, 90, 130), "shoes": (250, 250, 250),
+    },
+    "hyunwoo": {  # 지우의 남자친구
+        "skin": (250, 220, 196), "hair": (36, 32, 40), "hair_style": "two_block",
+        "eyes": "narrow", "height": 1.1,
+        "outfit": "hoodie", "top": (120, 130, 150), "pants": (50, 54, 70), "shoes": (250, 250, 250),
+        "phone": True,
+    },
+    "yuna": {  # 지우의 절친
+        "skin": (255, 226, 204), "hair": (200, 150, 90), "hair_style": "bob",
+        "eyes": "round", "height": 0.98, "lashes": True,
+        "outfit": "trench", "top": (110, 130, 110), "inner": (250, 246, 236),
+        "pants": (60, 60, 70), "shoes": (40, 36, 40),
+    },
+    # ---- 회사 빌런 시리즈
+    "sujin": {  # 3년차 사원, 화자
+        "skin": (255, 226, 206), "hair": (44, 36, 40), "hair_style": "ponytail",
+        "eyes": "round", "height": 0.98, "lashes": True, "eye_bags": True,
+        "outfit": "cardigan", "top": (150, 186, 220), "inner": (255, 255, 255),
+        "pants": (70, 70, 90), "shoes": (60, 50, 50), "lanyard": True,
+    },
+    "boss_villain": {  # 빌런 부장
+        "skin": (240, 206, 176), "hair": (70, 66, 70), "hair_style": "buzz",
+        "eyes": "narrow", "height": 1.08,
+        "outfit": "suit", "top": (90, 70, 60), "inner": (240, 236, 220),
+        "pants": (80, 64, 56), "shoes": (30, 28, 30),
     },
 }
 
@@ -594,6 +626,36 @@ def background(name: str) -> Image.Image:
         d.ellipse((cx0 - r0, cy0 - r0, cx0 + r0, cy0 + r0), fill=WHITE, outline=INK, width=lw)
         d.line([(cx0, cy0), (cx0 - int(r0 * 0.5), cy0 - int(r0 * 0.3))], fill=INK, width=lw)
         d.line([(cx0, cy0), (cx0, cy0 - int(r0 * 0.8))], fill=INK, width=lw)
+    elif name == "cafe":
+        d.rectangle((0, 0, w, floor), fill=(240, 226, 206))
+        d.rectangle((0, floor, w, h), fill=(170, 124, 92))
+        d.rectangle((int(w * 0.06), int(h * 0.26), int(w * 0.5), int(h * 0.56)), fill=(206, 232, 236), outline=INK, width=lw)
+        d.line([(int(w * 0.28), int(h * 0.26)), (int(w * 0.28), int(h * 0.56))], fill=INK, width=lw)
+        for i in range(3):  # 펜던트 조명
+            x = int(w * (0.6 + i * 0.14))
+            d.line([(x, 0), (x, int(h * 0.3))], fill=INK, width=3 * S)
+            d.chord((x - int(w * 0.04), int(h * 0.27), x + int(w * 0.04), int(h * 0.35)), 180, 360,
+                    fill=(250, 214, 120), outline=INK, width=lw)
+        d.rounded_rectangle((int(w * 0.58), int(h * 0.48), int(w * 0.96), int(h * 0.56)), radius=10 * S,
+                            fill=(120, 84, 60), outline=INK, width=lw)
+        for i in range(3):  # 선반 위 컵
+            x = int(w * (0.62 + i * 0.11))
+            d.rounded_rectangle((x, int(h * 0.42), x + int(w * 0.05), int(h * 0.48)), radius=4 * S,
+                                fill=WHITE, outline=INK, width=3 * S)
+    elif name == "street_night":
+        d.rectangle((0, 0, w, floor), fill=(36, 40, 70))
+        d.rectangle((0, floor, w, h), fill=(84, 84, 96))
+        for i in range(4):
+            x0 = int(w * (0.02 + i * 0.25))
+            top = int(h * (0.22 + (i % 2) * 0.08))
+            d.rectangle((x0, top, x0 + int(w * 0.21), floor), fill=(56, 60, 96), outline=INK, width=lw)
+            for r in range(4):
+                wy = top + int(h * (0.04 + r * 0.09))
+                d.rectangle((x0 + int(w * 0.04), wy, x0 + int(w * 0.17), wy + int(h * 0.04)),
+                            fill=(255, 230, 160) if (i + r) % 3 else (90, 96, 140))
+        lx = int(w * 0.88)  # 가로등
+        d.line([(lx, int(h * 0.3)), (lx, floor)], fill=INK, width=6 * S)
+        d.ellipse((lx - int(w * 0.04), int(h * 0.27), lx + int(w * 0.04), int(h * 0.33)), fill=(255, 240, 170), outline=INK, width=lw)
     else:
         d.rectangle((0, 0, w, h), fill=(255, 241, 201))
     return im

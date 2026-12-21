@@ -185,13 +185,15 @@ WHITE_ = (255, 255, 255)
 
 
 # ---------------------------------------------------------------- 컷
-def _shot_params(shot: str, ph: float, n: int) -> tuple[float, float]:
-    """(scale, cy_target) 반환. 샷 크기에 맞춰 인물 크기와 머리 높이를 정한다."""
+def _shot_params(shot: str, ph: float, n: int, pw: float = 992) -> tuple[float, float]:
+    """(scale, cy_target) 반환. 샷 크기에 맞춰 인물 크기와 머리 높이를 정한다.
+    큰 컷(한 장 1컷)에서도 인물이 과하게 커지지 않도록 너비 기준 상한을 둔다."""
     if shot == "close":
-        return ph * 0.62 / 256, ph * 0.52
+        return min(ph * 0.62 / 256, pw * 0.5 / 256), ph * 0.55
     if shot == "medium":
-        return ph * 0.74 / 403 * (0.92 if n > 1 else 1.0), ph * 0.43
-    return ph * 0.90 / 523, None  # wide: 바닥 기준
+        sc = min(ph * 0.74 / 403, pw * 0.6 / 403) * (0.92 if n > 1 else 1.0)
+        return sc, ph * 0.43 + max(0.0, (ph - 600) * 0.3)
+    return min(ph * 0.74 / 523, pw * 0.34 / 523 * 2), None  # wide: 바닥 기준
 
 
 def _ground_for(c: dict, pose: str, scale: float, cy: float) -> float:
@@ -240,7 +242,7 @@ def render_panel(p: dict, pw: int, ph: int, seed: int = 0) -> Image.Image:
     fx = p.get("fx", "none")
     cast = p.get("cast", [])
     n = len(cast)
-    scale, cy_t = _shot_params(shot, ph, n)
+    scale, cy_t = _shot_params(shot, ph, n, pw)
     default_x = {1: [0.5], 2: [0.28, 0.72]}.get(n, [])
 
     placements = []
