@@ -1,0 +1,302 @@
+{
+  "series_id": "daechi_kids",
+  "title": "레벨테스트 성적표를 숨겼다",
+  "hook": "초6의 완벽한 은폐 작전, 결과는?",
+  "source": "original",
+  "cover": [
+    2,
+    1
+  ],
+  "teaser": "다음 화: 학원 8개 시간표가 나왔다",
+  "pages": [
+    {
+      "panels": [
+        {
+          "narration": "나는 초6 서아. 어제 영어 레벨테스트에서 한 반 떨어졌다.",
+          "background": "home",
+          "shot": "wide",
+          "cast": [
+            {
+              "id": "seoa",
+              "expression": "tired",
+              "pose": "stand",
+              "mark": "dots"
+            }
+          ]
+        },
+        {
+          "narration": "문제는 이 성적표를 엄마한테 보여줘야 한다는 것.",
+          "shot": "close",
+          "fx": "focus",
+          "cast": [
+            {
+              "id": "seoa",
+              "expression": "shocked",
+              "mark": "sweat"
+            }
+          ],
+          "sfx": {
+            "text": "두둥",
+            "x": 0.8,
+            "y": 0.3,
+            "rot": 10
+          }
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "narration": "그래서 숨겼다. 수학 문제집 사이에.",
+          "background": "home",
+          "shot": "medium",
+          "fx": "sparkle",
+          "cast": [
+            {
+              "id": "seoa",
+              "expression": "smirk",
+              "pose": "desk",
+              "mark": "sparkle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "seoa",
+              "text": "(엄마는 수학 문제집은 안 펴보지)"
+            }
+          ]
+        },
+        {
+          "narration": "…라고 생각했는데",
+          "background": "home",
+          "shot": "medium",
+          "cast": [
+            {
+              "id": "seoa",
+              "expression": "shocked",
+              "pose": "desk",
+              "mark": "surprise"
+            },
+            {
+              "id": "seoa_mom",
+              "expression": "smile",
+              "pose": "stand",
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "seoa_mom",
+              "text": "서아야~ 오늘 수학 숙제 검사하자!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "shot": "close",
+          "fx": "gloom",
+          "cast": [
+            {
+              "id": "seoa",
+              "expression": "cry",
+              "mark": "sweat"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "seoa",
+              "text": "(망했다)"
+            }
+          ]
+        },
+        {
+          "background": "home",
+          "shot": "medium",
+          "cast": [
+            {
+              "id": "seoa",
+              "expression": "smile",
+              "pose": "stand",
+              "mark": "sweat"
+            },
+            {
+              "id": "seoa_mom",
+              "expression": "neutral",
+              "pose": "stand",
+              "flip": true,
+              "mark": "question"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "seoa",
+              "text": "엄마! 수학은 오늘 혼자 할게!"
+            },
+            {
+              "speaker": "seoa_mom",
+              "text": "니가? 갑자기 왜?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "narration": "그때 엄마 폰이 울렸다. 엄마들 단톡방이었다.",
+          "background": "home",
+          "shot": "close",
+          "cast": [
+            {
+              "id": "seoa_mom",
+              "expression": "shocked",
+              "pose": "phone"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "seoa_mom",
+              "text": "(옆 반 지우도 레벨테스트 떨어졌대?)"
+            }
+          ],
+          "sfx": {
+            "text": "카톡!",
+            "x": 0.18,
+            "y": 0.6,
+            "rot": -10,
+            "size": 90
+          }
+        },
+        {
+          "background": "home",
+          "shot": "medium",
+          "cast": [
+            {
+              "id": "seoa",
+              "expression": "shocked",
+              "pose": "stand",
+              "mark": "surprise"
+            },
+            {
+              "id": "seoa_mom",
+              "expression": "sad",
+              "pose": "phone",
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "seoa_mom",
+              "text": "이번 시험 엄청 어려웠다더라…"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "narration": "지금이다.",
+          "shot": "close",
+          "fx": "fire",
+          "cast": [
+            {
+              "id": "seoa",
+              "expression": "angry"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "seoa",
+              "text": "엄마, 나도 할 말 있어!!"
+            }
+          ]
+        },
+        {
+          "background": "home",
+          "shot": "wide",
+          "cast": [
+            {
+              "id": "seoa",
+              "expression": "sad",
+              "pose": "stand"
+            },
+            {
+              "id": "seoa_mom",
+              "expression": "shocked",
+              "pose": "stand",
+              "flip": true,
+              "mark": "surprise"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "seoa",
+              "text": "사실… 나도 한 반 떨어졌어."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "shot": "close",
+          "fx": "sparkle",
+          "cast": [
+            {
+              "id": "seoa_mom",
+              "expression": "smile",
+              "mark": "sparkle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "seoa_mom",
+              "text": "괜찮아! 학원 하나 더 다니면 돼~"
+            }
+          ]
+        },
+        {
+          "narration": "솔직하게 말한 대가는 학원 8개였다.",
+          "shot": "close",
+          "fx": "gloom",
+          "cast": [
+            {
+              "id": "seoa",
+              "expression": "tired",
+              "mark": "dots"
+            }
+          ],
+          "sfx": {
+            "text": "털썩",
+            "x": 0.8,
+            "y": 0.75,
+            "rot": -8,
+            "color": [
+              120,
+              130,
+              200
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "caption": "레벨테스트에서 한 반 떨어진 날, 서아는 성적표를 수학 문제집 사이에 숨겼습니다.\n엄마들 단톡방 덕분에 용기 내서 털어놨는데… 돌아온 건 학원 하나 더.\n여러분은 성적표 숨겨본 적 있나요? 댓글로 썰 풀어주세요.\n공감됐다면 저장하고 친구 태그!",
+  "hashtags": [
+    "#썰툰",
+    "#인스타툰",
+    "#대치동키즈생존기",
+    "#레벨테스트",
+    "#학원",
+    "#초등학생",
+    "#성적표",
+    "#공감툰",
+    "#남의인생썰",
+    "#일상툰"
+  ]
+}

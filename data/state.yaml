@@ -1,13 +1,11 @@
 episode_count:
   ex_iljin: 2
-  daechi_kids: 1
+  daechi_kids: 2
 titles:
   ex_iljin:
   - 새 팀장님이 내가 괴롭히던 애였다
   - 팀장님이 내 책상에 빵을 두고 갔다
   daechi_kids:
   - 초6인데 퇴근이 밤 10시입니다
-next_series_index: 3
-published:
-- episode: 20261221-ex_iljin-002
-  url: https://www.instagram.com/p/DhMM5LTDfZq/
+  - 레벨테스트 성적표를 숨겼다
+next_series_index: 4
