@@ -12,7 +12,7 @@ import sys
 import _common  # noqa: F401
 from PIL import Image
 
-from toon import config, drawn, layout
+from toon import comic, config, drawn, layout
 
 
 def validate(ep: dict, series_ids: set[str]) -> None:
@@ -30,25 +30,58 @@ def validate(ep: dict, series_ids: set[str]) -> None:
             assert len(ln["text"]) <= 40, f"{i}컷 대사가 너무 김: {ln['text']}"
 
 
+def validate_v2(ep: dict, series_ids: set[str]) -> None:
+    assert ep["series_id"] in series_ids, f"없는 시리즈: {ep['series_id']}"
+    assert 3 <= len(ep["pages"]) <= 8, "페이지는 3~8장"
+    for pi, pg in enumerate(ep["pages"], 1):
+        assert 1 <= len(pg["panels"]) <= 2, f"{pi}장: 컷은 1~2개"
+        for i, p in enumerate(pg["panels"], 1):
+            tag = f"{pi}장 {i}컷"
+            assert p.get("background", "plain") in drawn.BACKGROUNDS, f"{tag} 배경 오류"
+            assert p.get("shot", "wide") in comic.SHOTS, f"{tag} 샷 오류"
+            assert p.get("fx", "none") in comic.FX, f"{tag} 효과 오류"
+            assert len(p.get("cast", [])) <= 2, f"{tag} 인물은 최대 2명"
+            for m in p.get("cast", []):
+                assert m["id"] in drawn.CHARACTERS, f"{tag} 없는 캐릭터: {m['id']}"
+                assert m.get("expression", "neutral") in drawn.EXPRESSIONS, f"{tag} 표정 오류"
+                assert m.get("pose", "stand") in drawn.POSES, f"{tag} 포즈 오류"
+                assert m.get("view", "front") in drawn.VIEWS, f"{tag} 시점 오류"
+                assert m.get("mark", "none") in comic.MARKS, f"{tag} 기호 오류"
+            assert len(p.get("narration", "")) <= 45, f"{tag} 내레이션이 너무 김"
+            for ln in p.get("lines", []):
+                assert len(ln["text"]) <= 32, f"{tag} 대사가 너무 김: {ln['text']}"
+
+
 def main() -> None:
     src = sys.argv[1]
     ep = json.loads(open(src, encoding="utf-8").read())
     ch, st = config.channel(), config.state()
     series = {s["id"]: s for s in ch["series"]}
-    validate(ep, set(series))
+    v2 = "pages" in ep
+    (validate_v2 if v2 else validate)(ep, set(series))
     s = series[ep["series_id"]]
     ep_no = st.setdefault("episode_count", {}).get(s["id"], 0) + 1
 
     font = config.font_path()
-    scenes, slides = [], []
-    for p in ep["panels"]:
+    if v2:
+        cp, ci = ep.get("cover", [1, 1])
+        cover_panel = dict(ep["pages"][cp - 1]["panels"][ci - 1], **ep.get("cover_override", {}))
+        slides = [comic.render_cover(cover_panel, s["title"], ep_no, ep["title"], ep["hook"], seed=ep_no)]
+        slides += [comic.render_page(pg, seed=ep_no * 100 + i) for i, pg in enumerate(ep["pages"])]
+        slides.append(comic.render_outro(ch["channel"], ep.get("teaser")))
+    else:
+        slides = None
+    scenes = []
+    for p in ([] if v2 else ep["panels"]):
         scene = drawn.render_scene(p.get("background", "plain"), p.get("cast", []))
         scenes.append(scene)
+        slides = slides or []
         slides.append(layout.render_panel(scene, p.get("lines", []), [m["id"] for m in p.get("cast", [])], font))
-    cover_scene = scenes[ep.get("cover_panel", 1) - 1]
-    cover = layout.render_cover(cover_scene, s["title"], ep_no, ep["title"], ep["hook"], font,
-                                ep.get("source", "original") == "original", ai_art=False)
-    slides = [cover] + slides + [layout.render_outro(ch["channel"], font)]
+    if not v2:
+        cover_scene = scenes[ep.get("cover_panel", 1) - 1]
+        cover = layout.render_cover(cover_scene, s["title"], ep_no, ep["title"], ep["hook"], font,
+                                    ep.get("source", "original") == "original", ai_art=False)
+        slides = [cover] + slides + [layout.render_outro(ch["channel"], font)]
 
     stamp = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y%m%d")
     out = config.EPISODES_DIR / f"{stamp}-{s['id']}-{ep_no:03d}"

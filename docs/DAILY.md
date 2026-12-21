@@ -7,28 +7,31 @@
 - `submissions/<시리즈 id>/*.md` 에 제보가 있으면 가장 오래된 것을 각색하고 `source: "submission"`, 다 쓴 제보는 `submissions/used/` 로 옮긴다.
 - `data/state.yaml` 의 `titles` 와 `episodes/*/script.json` 을 읽어 이전 회차와 이어지게(연재물이면 다음 화) 쓴다.
 
-## 2. 대본 JSON 쓰기 → `drafts/<시리즈>-<회차3자리>.json`
+## 2. 대본 JSON 쓰기 (v2 형식) → `drafts/<시리즈>-<회차3자리>.json`
+레퍼런스 원칙은 `docs/REFERENCES.md` 를 따른다. 예시는 `drafts/daechi_kids-002.json`.
 ```json
 {
-  "series_id": "ex_iljin", "title": "20자 이내", "hook": "25자 이내", "source": "original",
-  "cover_panel": 1,
-  "panels": [
-    {"background": "classroom",
-     "cast": [{"id": "doyun_teen", "expression": "smirk", "pose": "point", "view": "front", "x": 0.7, "flip": true}],
-     "lines": [{"speaker": "narration", "text": "..."}, {"speaker": "doyun_teen", "text": "..."}]}
+  "series_id": "daechi_kids", "title": "20자 이내, 궁금증 유발", "hook": "25자 이내",
+  "source": "original", "cover": [2, 1], "teaser": "다음 화: ...",
+  "pages": [
+    {"panels": [
+      {"narration": "1인칭 반말 썰 (컷 위에 적힘, 45자 이내)",
+       "background": "home", "shot": "wide|medium|close", "fx": "none|focus|gloom|flash|sparkle|tint|fire",
+       "cast": [{"id": "seoa", "expression": "shocked", "pose": "desk", "mark": "sweat", "flip": false}],
+       "lines": [{"speaker": "seoa", "text": "(괄호는 속마음 풍선) / 끝이 !! 면 외침 풍선"}],
+       "sfx": {"text": "두둥", "x": 0.8, "y": 0.3, "rot": 10}}
+    ]}
   ],
-  "caption": "3~5문장, 마지막 줄은 저장·공유 유도", "hashtags": ["#썰툰", "..."]
+  "caption": "...", "hashtags": ["..."]
 }
 ```
-- 컷 4~8개. 컷당 인물 0~2명, 대사·내레이션 0~3개, 한 줄 40자 이내(짧을수록 좋음).
-- 2명일 때 x 는 0.3 / 0.7, 오른쪽 인물은 `flip: true` 로 왼쪽을 보게. 옆모습(`view: side`)은 서로 마주 볼 때.
-- 확대 컷은 `"scale": 1.5`, 1명만.
-- 사용 가능 값 (`toon/drawn.py`):
-  - 캐릭터: doyun_teen, doyun_adult, seoa, seoa_mom, minjun_teen, minjun_adult, classmate_boy, classmate_girl, teacher, academy_kid
-  - 표정: neutral, smile, smirk, angry, sad, shocked, tired, cry
-  - 포즈: stand, point, shrug, arms_crossed, sit, desk, phone
-  - 배경: classroom, hallway, office, academy_room, academy_night, store, home, plain
-- 새 조연이 필요하면 `CHARACTERS` 에 추가해도 된다 (기존 머리 스타일: two_block, short, bob, bob_boy, wavy, buzz, ponytail).
+- 페이지 5~6장, 장마다 컷 1~2개. 장마다 끝에 작은 웃음이나 반전을 둔다.
+- 구성: 1장 훅(상황을 바로 던짐), 2~4장 전개와 고조, 5장 반전, 6장 펀치라인과 다음 화 떡밥.
+- 샷을 섞는다: wide 는 상황 설명, medium 은 대화, close 는 감정. 감정 폭발 컷은 close + fx.
+- mark: none, sweat, anger, surprise, question, dots, heart, sparkle.
+- 대사는 32자 이내, 내레이션은 45자 이내. 짧을수록 좋다.
+- 사용 가능 값은 `toon/drawn.py`(캐릭터, 표정, 포즈, 배경)와 `toon/comic.py`(샷, 효과, 기호)를 본다.
+- 예전 형식(panels 목록)도 렌더링은 되지만 새 회차는 v2 로 쓴다.
 
 ## 3. 콘텐츠 원칙
 - 실존 인물·학교·학원·회사·지역 상호명 금지. 제보의 개인 식별 정보는 지운다.
@@ -50,3 +53,8 @@ python scripts/build_episode.py drafts/<파일>.json
   4. 프로젝트 폴더의 meta.yaml 도 status `게시완료` 와 url 로 갱신한다.
 - 캡션에는 창작/제보 안내 문구나 DM 제보 문구를 넣지 않는다 (사용자 요청). 형식: `[시리즈 N화] 제목` + 본문 + 해시태그.
 - 수정 요청이면 고쳐서 다시 보여준다. 반려면 meta.yaml status 를 "반려" 로.
+
+## 댓글 관리 (매일)
+- inbox.yml 을 입력 없이 실행 → 로그에서 새 댓글 확인 → 댓글마다 추천 답글을 스레드에 제시.
+- 사용자가 승인한 답글만 inbox.yml(reply_comment, text)로 게시. 악플·스팸은 답글 없이 보고.
+- DM 은 읽지 않음: 저장소가 공개라 Actions 로그도 공개되므로 비공개 대화를 남기지 않는다.
