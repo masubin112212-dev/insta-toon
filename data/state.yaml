@@ -1,6 +1,7 @@
 episode_count:
   ex_iljin: 3
   daechi_kids: 2
+  makjang_love: 1
 titles:
   ex_iljin:
   - 새 팀장님이 내가 괴롭히던 애였다
@@ -9,7 +10,6 @@ titles:
   daechi_kids:
   - 초6인데 퇴근이 밤 10시입니다
   - 레벨테스트 성적표를 숨겼다
-next_series_index: 5
-published:
-- episode: 20261222-ex_iljin-003
-  url: https://www.instagram.com/p/DhOtFmojcCF/
+  makjang_love:
+  - 남친 폰에 내 절친 이름이 떴다
+next_series_index: 3

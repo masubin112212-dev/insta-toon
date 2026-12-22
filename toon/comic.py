@@ -236,8 +236,35 @@ def _bg_crop(name: str, pw: int, ph: int, shot: str) -> Image.Image:
     return crop
 
 
+def render_card(card: dict, pw: int, ph: int) -> Image.Image:
+    """독자 제보 DM 카드 (레퍼런스 피드백 2026-12-23: 사연 제보형 인스타툰의 도입부)."""
+    im = Image.new("RGB", (pw, ph), (236, 230, 250))
+    d = ImageDraw.Draw(im)
+    for y in range(ph):  # 위에서 아래로 연보라에서 분홍으로
+        t = y / ph
+        d.line([(0, y), (pw, y)], fill=(int(232 + 18 * t), int(226 - 6 * t), int(250 - 18 * t)))
+    hf = font(34)
+    d.ellipse((40, 36, 112, 108), fill=(255, 255, 255), outline=INK, width=4)
+    d.text((76, 72), "?", font=font(44, sfx=True), fill=(170, 120, 220), anchor="mm")
+    d.text((130, 50), clean(card.get("sender", "익명 제보")), font=hf, fill=INK)
+    d.text((130, 88), "DM으로 온 사연", font=font(26), fill=(120, 110, 140))
+    f = font(42 if ph > 500 else 38)
+    rows = wrap(d, card["text"], f, int(pw * 0.72))
+    lh = int(f.size * 1.4)
+    bw = int(max(d.textlength(r, font=f) for r in rows) + 70)
+    bh = lh * len(rows) + 50
+    x0, y0 = 48, max(140, (ph - bh) // 2 + 30)
+    d.rounded_rectangle((x0, y0, x0 + bw, y0 + bh), radius=36, fill=(255, 255, 255), outline=INK, width=4)
+    for j, r in enumerate(rows):
+        d.text((x0 + 35, y0 + 25 + j * lh), r, font=f, fill=INK)
+    d.text((x0 + bw + 14, y0 + bh - 34), card.get("time", "오전 2:14"), font=font(24), fill=(130, 120, 150))
+    return im
+
+
 def render_panel(p: dict, pw: int, ph: int, seed: int = 0) -> Image.Image:
     """한 컷을 pw x ph 크기로 그린다 (말풍선 포함)."""
+    if p.get("card"):
+        return render_card(p["card"], pw, ph)
     shot = p.get("shot", "wide")
     fx = p.get("fx", "none")
     cast = p.get("cast", [])
