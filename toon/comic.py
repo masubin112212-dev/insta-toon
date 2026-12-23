@@ -25,7 +25,7 @@ MARGIN = 44
 GUTTER = 30
 
 SHOTS = ["wide", "medium", "close"]
-FX = ["none", "focus", "gloom", "flash", "sparkle", "tint", "fire"]
+FX = ["none", "focus", "gloom", "flash", "sparkle", "tint", "fire", "cider"]
 MARKS = ["none", "sweat", "anger", "surprise", "question", "dots", "heart", "sparkle"]
 
 FONT_TEXT = str(ROOT / "fonts" / "Jua-Regular.ttf")
@@ -115,6 +115,14 @@ def fx_background(kind: str, w: int, h: int, cx: float, cy: float, seed: int = 0
             top = h * rng.uniform(0.25, 0.5)
             d.polygon([(i - 50 * S, h), (i, top), (i + 50 * S, h)], fill=(250, 150, 70))
             d.polygon([(i - 26 * S, h), (i, top + h * 0.2), (i + 26 * S, h)], fill=(255, 214, 90))
+        return im
+    if kind == "cider":  # 사이다 반격 컷 (레퍼런스 피드백 2026-12-24: 삼우실의 사이다 전개)
+        im = Image.new("RGBA", (w, h), (150, 230, 214, 255))
+        d = ImageDraw.Draw(im)
+        for _ in range(40):
+            x, y, r = rng.uniform(0, w), rng.uniform(0, h), rng.uniform(5, 22) * S
+            d.ellipse((x - r, y - r, x + r, y + r), fill=(214, 248, 240), outline=(255, 255, 255), width=int(3 * S))
+            d.arc((x - r * 0.6, y - r * 0.6, x + r * 0.2, y + r * 0.2), 190, 260, fill=(255, 255, 255), width=int(3 * S))
         return im
     if kind == "tint":
         return Image.new("RGBA", (w, h), (226, 238, 250, 255))

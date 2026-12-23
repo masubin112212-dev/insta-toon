@@ -1,0 +1,303 @@
+{
+  "series_id": "office_villain",
+  "title": "크리스마스 이브에 회식 잡는 부장님",
+  "hook": "빌런 1호, 3년 연속 이브를 뺏어갔다",
+  "source": "original",
+  "cover": [
+    1,
+    2
+  ],
+  "cover_line": {
+    "speaker": "boss_villain",
+    "text": "오늘 다들 저녁 비워놨지?"
+  },
+  "teaser": "다음 화: 빌런 2호, 읽씹 장인 옆 팀 대리",
+  "pages": [
+    {
+      "panels": [
+        {
+          "narration": "3년 차 사원 수진. 오늘부터 우리 회사 빌런을 하나씩 소개한다.",
+          "background": "office",
+          "shot": "wide",
+          "cast": [
+            {
+              "id": "sujin",
+              "expression": "tired",
+              "pose": "desk",
+              "mark": "dots"
+            }
+          ]
+        },
+        {
+          "narration": "빌런 1호: 이브 회식러 부장님",
+          "shot": "close",
+          "fx": "focus",
+          "cast": [
+            {
+              "id": "boss_villain",
+              "expression": "smirk"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "boss_villain",
+              "text": "오늘 다들 저녁 비워놨지?"
+            }
+          ],
+          "sfx": {
+            "text": "빌런 1호",
+            "x": 0.8,
+            "y": 0.78,
+            "rot": -8,
+            "size": 80
+          }
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "background": "office",
+          "shot": "medium",
+          "cast": [
+            {
+              "id": "sujin",
+              "expression": "shocked",
+              "pose": "desk",
+              "mark": "sweat"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "sujin",
+              "text": "(오늘 12월 24일인데요...?)"
+            }
+          ]
+        },
+        {
+          "shot": "medium",
+          "fx": "flash",
+          "cast": [
+            {
+              "id": "boss_villain",
+              "expression": "smile",
+              "pose": "point"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "boss_villain",
+              "text": "크리스마스엔 역시 팀 회식이지!!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "narration": "작년에도, 재작년에도 그랬다.",
+          "shot": "close",
+          "fx": "gloom",
+          "cast": [
+            {
+              "id": "sujin",
+              "expression": "cry",
+              "mark": "dots"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "sujin",
+              "text": "(3년 연속 이브를 부장님이랑...)"
+            }
+          ]
+        },
+        {
+          "background": "office",
+          "shot": "medium",
+          "cast": [
+            {
+              "id": "sujin",
+              "expression": "smile",
+              "pose": "stand",
+              "mark": "sweat"
+            },
+            {
+              "id": "boss_villain",
+              "expression": "smile",
+              "pose": "stand",
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "sujin",
+              "text": "네~ 좋아요 부장님!"
+            },
+            {
+              "speaker": "boss_villain",
+              "text": "역시 수진 씨밖에 없어~"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "narration": "하지만 올해는 준비한 게 있었다.",
+          "shot": "close",
+          "fx": "sparkle",
+          "cast": [
+            {
+              "id": "sujin",
+              "expression": "smirk",
+              "mark": "sparkle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "sujin",
+              "text": "(후후)"
+            }
+          ]
+        },
+        {
+          "background": "office",
+          "shot": "medium",
+          "cast": [
+            {
+              "id": "sujin",
+              "expression": "smile",
+              "pose": "point"
+            },
+            {
+              "id": "boss_villain",
+              "expression": "shocked",
+              "pose": "stand",
+              "flip": true,
+              "mark": "surprise"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "sujin",
+              "text": "따님 크리스마스 공연, 오늘 7시죠?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "shot": "close",
+          "fx": "focus",
+          "cast": [
+            {
+              "id": "boss_villain",
+              "expression": "shocked",
+              "mark": "sweat"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "boss_villain",
+              "text": "그, 그걸 수진 씨가 어떻게...?"
+            }
+          ],
+          "sfx": {
+            "text": "헉",
+            "x": 0.82,
+            "y": 0.72,
+            "rot": 10
+          }
+        },
+        {
+          "background": "office",
+          "shot": "medium",
+          "cast": [
+            {
+              "id": "sujin",
+              "expression": "smile",
+              "pose": "stand"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "sujin",
+              "text": "지난주에 포스터 자랑하셨잖아요~"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "narration": "부장님은 6시 정각에 퇴근했다.",
+          "shot": "medium",
+          "fx": "cider",
+          "cast": [
+            {
+              "id": "sujin",
+              "expression": "smile",
+              "pose": "shrug",
+              "mark": "heart"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "sujin",
+              "text": "메리 크리스마스, 부장님~"
+            }
+          ],
+          "sfx": {
+            "text": "칼퇴",
+            "x": 0.82,
+            "y": 0.72,
+            "rot": -8,
+            "color": [
+              40,
+              150,
+              130
+            ]
+          }
+        },
+        {
+          "narration": "빌런 퇴치 완료. 그런데 단톡방에 알림이 떴다.",
+          "shot": "close",
+          "fx": "focus",
+          "cast": [
+            {
+              "id": "sujin",
+              "expression": "shocked",
+              "pose": "phone",
+              "mark": "surprise"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "sujin",
+              "text": "(옆 팀 대리님이 또 읽씹을...?)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "caption": "3년 연속 크리스마스 이브를 부장님과 삼겹살로 보냈습니다.\n올해도 \"저녁 비워놨지?\"가 나왔지만, 이번엔 준비한 한 마디가 있었어요.\n결과는 6시 정각 칼퇴. 여러분 회사에도 이브 회식러가 있나요?\n우리 회사 빌런 제보는 댓글로! 메리 크리스마스 🎄",
+  "hashtags": [
+    "#썰툰",
+    "#인스타툰",
+    "#우리회사빌런도감",
+    "#직장인공감",
+    "#회식",
+    "#크리스마스이브",
+    "#칼퇴",
+    "#공감툰",
+    "#남의인생썰",
+    "#직장툰"
+  ]
+}
