@@ -421,6 +421,15 @@ def render_page(page: dict, seed: int = 0) -> Image.Image:
     avail = H - 2 * MARGIN - sum(nar_h) - GUTTER * (len(panels) - 1)
     weights = [p.get("weight", 1.0) for p in panels]
     y = MARGIN
+    if page.get("recap"):  # 지난 이야기 띠 (레퍼런스 피드백 2026-12-25: 전후 편이 자연스럽게 이어지게)
+        rf = font(30)
+        rows = wrap(d, "지난 이야기: " + page["recap"], rf, inner_w - 40)
+        rh = len(rows) * 40 + 24
+        d.rounded_rectangle((MARGIN, y, MARGIN + inner_w, y + rh), radius=14, fill=(240, 236, 228))
+        for j, r in enumerate(rows):
+            d.text((MARGIN + 20, y + 12 + j * 40), r, font=rf, fill=(110, 104, 116))
+        y += rh + 18
+        avail -= rh + 18
     for i, p in enumerate(panels):
         for r in nar_rows[i]:
             d.text((MARGIN + 6, y), r, font=nf, fill=INK)
