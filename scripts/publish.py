@@ -18,9 +18,14 @@ def publish_episode(name: str) -> str:
     folder = config.EPISODES_DIR / name
     meta = config.load_yaml(folder / "meta.yaml")
     caption = (folder / "caption.txt").read_text(encoding="utf-8")
-    provider = config.channel().get("hosting", "github")
-    urls = [hosting.upload_public(folder / s, f"{name}/{s}", provider) for s in meta["slides"]]
-    link = instagram.publish_carousel(urls, caption)
+    existing = instagram.find_recent_by_caption(caption, tries=1)  # 이미 올라간 회차면 다시 올리지 않는다
+    if existing:
+        print(f"이미 게시된 회차라 건너뜁니다: {existing}")
+        link = existing
+    else:
+        provider = config.channel().get("hosting", "github")
+        urls = [hosting.upload_public(folder / s, f"{name}/{s}", provider) for s in meta["slides"]]
+        link = instagram.publish_carousel(urls, caption)
     meta["status"] = "게시완료"
     meta["url"] = link
     config.save_yaml(folder / "meta.yaml", meta)
@@ -39,9 +44,14 @@ def publish_issue(issue: dict) -> None:
     folder = config.EPISODES_DIR / name
     meta = config.load_yaml(folder / "meta.yaml")
     caption = (folder / "caption.txt").read_text(encoding="utf-8")
-    provider = config.channel().get("hosting", "github")
-    urls = [hosting.upload_public(folder / s, f"{name}/{s}", provider) for s in meta["slides"]]
-    link = instagram.publish_carousel(urls, caption)
+    existing = instagram.find_recent_by_caption(caption, tries=1)  # 이미 올라간 회차면 다시 올리지 않는다
+    if existing:
+        print(f"이미 게시된 회차라 건너뜁니다: {existing}")
+        link = existing
+    else:
+        provider = config.channel().get("hosting", "github")
+        urls = [hosting.upload_public(folder / s, f"{name}/{s}", provider) for s in meta["slides"]]
+        link = instagram.publish_carousel(urls, caption)
     github.comment(issue["number"], f"게시 완료: {link}")
     github.close(issue["number"], "게시완료")
     st = config.state()

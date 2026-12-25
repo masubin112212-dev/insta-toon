@@ -61,9 +61,31 @@ def publish_carousel(image_urls: list[str], caption: str) -> str:
     carousel = _call("POST", f"{ig}/media", media_type="CAROUSEL",
                      children=",".join(children), caption=caption)
     _wait_ready(carousel["id"])
-    media = _call("POST", f"{ig}/media_publish", creation_id=carousel["id"])
+    try:
+        media = _call("POST", f"{ig}/media_publish", creation_id=carousel["id"])
+    except RuntimeError:
+        # 2026-12-24: media_publish 가 403(code 4)을 돌려줬는데 실제로는 게시된 일이 있었다.
+        # 오류를 믿고 재시도하면 중복 게시가 되므로, 최근 게시물에서 같은 캡션을 먼저 찾는다.
+        found = find_recent_by_caption(caption)
+        if found:
+            print("media_publish 오류가 났지만 게시는 완료되어 있었습니다.")
+            return found
+        raise
     info = _call("GET", media["id"], fields="permalink")
     return info.get("permalink", media["id"])
+
+
+def find_recent_by_caption(caption: str, limit: int = 10, tries: int = 3) -> str | None:
+    """최근 게시물 중 캡션 첫 줄이 같은 게시물의 permalink. 중복 게시 방지용."""
+    first = caption.strip().split("\n")[0].strip()
+    ig = env("IG_USER_ID")
+    for _ in range(tries):
+        data = _call("GET", f"{ig}/media", fields="id,caption,permalink,timestamp", limit=limit)
+        for m in data.get("data", []):
+            if (m.get("caption") or "").strip().split("\n")[0].strip() == first:
+                return m.get("permalink", m["id"])
+        time.sleep(10)
+    return None
 
 
 def refresh_token(token: str) -> dict:
