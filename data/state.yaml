@@ -1,6 +1,6 @@
 episode_count:
-  ex_iljin: 3
-  daechi_kids: 2
+  ex_iljin: 4
+  daechi_kids: 3
   makjang_love: 1
   office_villain: 1
 titles:
@@ -8,11 +8,13 @@ titles:
   - 새 팀장님이 내가 괴롭히던 애였다
   - 팀장님이 내 책상에 빵을 두고 갔다
   - 팀장님은 빵값 장부를 갖고 있었다
+  - 그때 그 일진 대장이 본부장으로 왔다
   daechi_kids:
   - 초6인데 퇴근이 밤 10시입니다
   - 레벨테스트 성적표를 숨겼다
+  - 산타에게 학원 하나만 빼달라고 빌었다
   makjang_love:
   - 남친 폰에 내 절친 이름이 떴다
   office_villain:
   - 크리스마스 이브에 회식 잡는 부장님
-next_series_index: 1
+next_series_index: 2

@@ -89,6 +89,12 @@ CHARACTERS: dict[str, dict] = {
         "outfit": "hoodie", "top": (250, 190, 200), "pants": (80, 80, 100), "shoes": (250, 250, 250),
         "backpack": (240, 170, 60),
     },
+    "taeho_adult": {  # 고2 때 일진 무리의 우두머리, 13년 뒤 본부장
+        "skin": (246, 214, 186), "hair": (30, 28, 34), "hair_style": "buzz",
+        "eyes": "narrow", "height": 1.12, "earring": True,
+        "outfit": "suit", "top": (40, 46, 70), "inner": (250, 250, 250),
+        "pants": (40, 46, 70), "shoes": (20, 20, 24),
+    },
     # ---- 막장 연애 시리즈
     "jiwoo": {  # 28살 주인공
         "skin": (255, 228, 210), "hair": (58, 40, 36), "hair_style": "wavy",

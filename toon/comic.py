@@ -319,10 +319,29 @@ def render_panel(p: dict, pw: int, ph: int, seed: int = 0) -> Image.Image:
     for m, c, cx, ground, sc, pose in placements:
         hy, R = _head(c, pose, sc, ground)
         heads[m["id"]] = (cx, hy, R)
+    _name_tags(im, placements, pw, ph)
     _bubbles(im, p.get("lines", []), heads, pw, ph)
     if p.get("sfx"):
         _sfx(im, p["sfx"], pw, ph)
     return im
+
+
+def _name_tags(im: Image.Image, placements: list, pw: int, ph: int) -> None:
+    """처음 나오는 인물 옆에 이름표 (레퍼런스 피드백 2026-12-26: 고정 캐릭터를 빨리 각인시키기)."""
+    d = ImageDraw.Draw(im)
+    f = font(30 if ph > 700 else 26)
+    for m, c, cx, ground, sc, pose in placements:
+        if not m.get("tag"):
+            continue
+        hy, R = _head(c, pose, sc, ground)
+        text = clean(m["tag"])
+        tw = d.textlength(text, font=f)
+        flip = m.get("flip", cx > pw / 2)
+        x = cx + (-R * 1.05 - tw - 30 if flip else R * 1.05)
+        x = min(max(x, 12), pw - tw - 42)
+        y = min(max(hy + R * 0.35, 12), ph - 60)
+        d.rounded_rectangle((x, y, x + tw + 30, y + f.size + 18), radius=12, fill=(30, 28, 34))
+        d.text((x + 15, y + 8), text, font=f, fill=(255, 255, 255))
 
 
 def _bubbles(im: Image.Image, lines: list[dict], heads: dict, pw: int, ph: int) -> None:
