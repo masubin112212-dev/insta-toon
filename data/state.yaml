@@ -1,7 +1,7 @@
 episode_count:
   ex_iljin: 4
   daechi_kids: 3
-  makjang_love: 1
+  makjang_love: 2
   office_villain: 1
 titles:
   ex_iljin:
@@ -15,11 +15,7 @@ titles:
   - 산타에게 학원 하나만 빼달라고 빌었다
   makjang_love:
   - 남친 폰에 내 절친 이름이 떴다
+  - 남친 폰 속 '지은'의 정체
   office_villain:
   - 크리스마스 이브에 회식 잡는 부장님
-next_series_index: 2
-published:
-- episode: 20261224-office_villain-001
-  url: https://www.instagram.com/p/DhT2phgjUNd/
-- episode: 20261226-ex_iljin-004
-  url: https://www.instagram.com/p/DhZAVGRFKFk/
+next_series_index: 3

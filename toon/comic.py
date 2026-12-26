@@ -38,7 +38,7 @@ def font(size: int, sfx: bool = False) -> ImageFont.FreeTypeFont:
 
 def clean(text: str) -> str:
     """Jua 폰트에 없는 글자를 바꾼다."""
-    return text.replace("…", "...").replace("▶", ">").replace("~", "~")
+    return text.replace("…", "...").replace("▶", ">").replace("·", ",").replace("~", "~")
 
 
 def wrap(draw, text: str, f, max_w: int) -> list[str]:
@@ -255,7 +255,7 @@ def render_card(card: dict, pw: int, ph: int) -> Image.Image:
     d.ellipse((40, 36, 112, 108), fill=(255, 255, 255), outline=INK, width=4)
     d.text((76, 72), "?", font=font(44, sfx=True), fill=(170, 120, 220), anchor="mm")
     d.text((130, 50), clean(card.get("sender", "익명 제보")), font=hf, fill=INK)
-    d.text((130, 88), "DM으로 온 사연", font=font(26), fill=(120, 110, 140))
+    d.text((130, 88), clean(card.get("sub", "DM으로 온 사연")), font=font(26), fill=(120, 110, 140))
     f = font(42 if ph > 500 else 38)
     rows = wrap(d, card["text"], f, int(pw * 0.72))
     lh = int(f.size * 1.4)
@@ -269,8 +269,46 @@ def render_card(card: dict, pw: int, ph: int) -> Image.Image:
     return im
 
 
+def render_chat(chat: dict, pw: int, ph: int) -> Image.Image:
+    """메신저 대화 화면 컷 (레퍼런스 피드백 2026-12-27: 연애·관계 썰은 실제 대화 화면이 몰입을 만든다).
+    chat: {"title": "지은", "messages": [{"from": "them"|"me", "text": "..."}]}"""
+    im = Image.new("RGB", (pw, ph), (186, 206, 224))
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, pw, 86), fill=(166, 188, 208))
+    tf = font(36)
+    d.text((pw / 2, 43), clean(chat.get("title", "")), font=tf, fill=INK, anchor="mm")
+    d.text((34, 43), "<", font=tf, fill=INK, anchor="mm")
+    f = font(38 if ph > 500 else 34)
+    lh = int(f.size * 1.3)
+    msgs = chat.get("messages", [])
+    blocks = []
+    for m in msgs:
+        rows = wrap(d, m["text"], f, int(pw * 0.58))
+        bw = int(max(d.textlength(r, font=f) for r in rows) + 48)
+        bh = lh * len(rows) + 30
+        blocks.append((m, rows, bw, bh))
+    total = sum(b[3] + 22 for b in blocks)
+    y = max(110, ph - total - 24)
+    for m, rows, bw, bh in blocks:
+        me = m.get("from") == "me"
+        if me:
+            x0 = pw - bw - 30
+            fill = (255, 235, 51)
+        else:
+            x0 = 110
+            fill = (255, 255, 255)
+            d.rounded_rectangle((28, y, 92, y + 64), radius=24, fill=(150, 170, 200))
+        d.rounded_rectangle((x0, y, x0 + bw, y + bh), radius=22, fill=fill)
+        for j, r in enumerate(rows):
+            d.text((x0 + 24, y + 15 + j * lh), r, font=f, fill=INK)
+        y += bh + 22
+    return im
+
+
 def render_panel(p: dict, pw: int, ph: int, seed: int = 0) -> Image.Image:
     """한 컷을 pw x ph 크기로 그린다 (말풍선 포함)."""
+    if p.get("chat"):
+        return render_chat(p["chat"], pw, ph)
     if p.get("card"):
         return render_card(p["card"], pw, ph)
     shot = p.get("shot", "wide")

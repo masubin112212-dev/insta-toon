@@ -1,0 +1,283 @@
+{
+  "series_id": "makjang_love",
+  "title": "남친 폰 속 '지은'의 정체",
+  "hook": "하린이가 아빠를 찾는대",
+  "source": "original",
+  "cover": [
+    5,
+    2
+  ],
+  "cover_line": {
+    "speaker": "jiwoo",
+    "text": "하린이가 누구야?!!"
+  },
+  "teaser": "다음 화: 현우의 과거, 그리고 지은의 전화",
+  "pages": [
+    {
+      "recap": "남친 폰에 뜬 '유나♡'는 생일 서프라이즈였다. 그런데 그날 밤, 또 다른 이름 '지은'.",
+      "panels": [
+        {
+          "narration": "현우가 잠든 사이, 처음으로 남의 폰을 열었다.",
+          "background": "home",
+          "shot": "medium",
+          "cast": [
+            {
+              "id": "jiwoo",
+              "expression": "shocked",
+              "pose": "phone",
+              "mark": "sweat"
+            }
+          ]
+        },
+        {
+          "chat": {
+            "title": "지은",
+            "messages": [
+              {
+                "from": "them",
+                "text": "자기야 오늘 못 와?"
+              },
+              {
+                "from": "them",
+                "text": "하린이가 아빠 찾아"
+              },
+              {
+                "from": "me",
+                "text": "미안 다음 주엔 꼭 갈게"
+              },
+              {
+                "from": "them",
+                "text": "약속했다?"
+              }
+            ]
+          },
+          "weight": 1.1
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "shot": "close",
+          "fx": "focus",
+          "cast": [
+            {
+              "id": "jiwoo",
+              "expression": "shocked",
+              "mark": "surprise"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "jiwoo",
+              "text": "(하린이...? 아빠...?)"
+            }
+          ],
+          "sfx": {
+            "text": "쿵",
+            "x": 0.8,
+            "y": 0.62,
+            "rot": 10
+          }
+        },
+        {
+          "shot": "close",
+          "fx": "gloom",
+          "cast": [
+            {
+              "id": "jiwoo",
+              "expression": "cry",
+              "mark": "dots"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "jiwoo",
+              "text": "(설마... 아니겠지)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "narration": "다음 날, 유나에게 전부 털어놨다.",
+          "background": "cafe",
+          "shot": "wide",
+          "cast": [
+            {
+              "id": "jiwoo",
+              "expression": "sad",
+              "pose": "desk"
+            },
+            {
+              "id": "yuna",
+              "expression": "shocked",
+              "pose": "desk",
+              "flip": true,
+              "mark": "surprise"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "yuna",
+              "text": "야, 그거 완전 막장인데?"
+            }
+          ]
+        },
+        {
+          "background": "cafe",
+          "shot": "medium",
+          "fx": "sparkle",
+          "cast": [
+            {
+              "id": "yuna",
+              "expression": "smirk",
+              "pose": "phone",
+              "mark": "sparkle"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "yuna",
+              "text": "SNS로 찾아볼게. 5분만."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "narration": "정확히 5분 뒤.",
+          "shot": "close",
+          "fx": "focus",
+          "cast": [
+            {
+              "id": "yuna",
+              "expression": "shocked",
+              "mark": "sweat"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "yuna",
+              "text": "...지우야, 이거 봐."
+            }
+          ]
+        },
+        {
+          "card": {
+            "sender": "지은 님의 게시물",
+            "sub": "3일 전 · 전체 공개",
+            "time": "♡ 24",
+            "text": "하린이 다섯 번째 생일! 아빠는 이번에도 바쁘대요"
+          }
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "shot": "close",
+          "fx": "fire",
+          "cast": [
+            {
+              "id": "jiwoo",
+              "expression": "angry",
+              "mark": "anger"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "jiwoo",
+              "text": "(2년 동안 나한테 숨긴 거야?)"
+            }
+          ]
+        },
+        {
+          "background": "home",
+          "shot": "medium",
+          "cast": [
+            {
+              "id": "jiwoo",
+              "expression": "angry",
+              "pose": "point"
+            },
+            {
+              "id": "hyunwoo",
+              "expression": "shocked",
+              "pose": "stand",
+              "flip": true,
+              "mark": "surprise"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "jiwoo",
+              "text": "하린이가 누구야?!!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "shot": "close",
+          "fx": "gloom",
+          "cast": [
+            {
+              "id": "hyunwoo",
+              "expression": "sad",
+              "mark": "sweat"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "hyunwoo",
+              "text": "...언젠가 말하려고 했어."
+            }
+          ]
+        },
+        {
+          "narration": "그리고 현우가 꺼낸 말은 상상 이상이었다.",
+          "shot": "close",
+          "fx": "focus",
+          "cast": [
+            {
+              "id": "hyunwoo",
+              "expression": "sad"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "hyunwoo",
+              "text": "지우야, 나 사실... 딸이 있어."
+            }
+          ],
+          "sfx": {
+            "text": "두둥",
+            "x": 0.82,
+            "y": 0.72,
+            "rot": 8
+          }
+        }
+      ]
+    }
+  ],
+  "caption": "남친 폰 속 '지은'의 메시지에는 \"하린이가 아빠 찾아\"라고 적혀 있었습니다.\n절친 유나가 5분 만에 찾아낸 SNS에는 다섯 살 하린이의 생일 사진이 있었어요.\n2년을 만난 남친에게 숨겨둔 딸이 있었다면, 여러분은 어떻게 할 건가요?\n댓글로 의견 남겨주세요. 3화는 현우의 과거 이야기입니다.",
+  "hashtags": [
+    "#썰툰",
+    "#인스타툰",
+    "#연애가막장이됐다",
+    "#연애썰",
+    "#막장연애",
+    "#남친",
+    "#비밀",
+    "#공감툰",
+    "#남의인생썰",
+    "#연애툰"
+  ]
+}
