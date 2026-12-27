@@ -127,6 +127,12 @@ CHARACTERS: dict[str, dict] = {
         "outfit": "suit", "top": (90, 70, 60), "inner": (240, 236, 220),
         "pants": (80, 64, 56), "shoes": (30, 28, 30),
     },
+    "park_villain": {  # 빌런 2호, 옆 팀 박 대리 (읽씹 장인)
+        "skin": (252, 224, 200), "hair": (96, 66, 46), "hair_style": "two_block",
+        "eyes": "round", "height": 1.05,
+        "outfit": "cardigan", "top": (126, 164, 120), "inner": (250, 248, 238),
+        "pants": (88, 84, 80), "shoes": (60, 50, 50), "lanyard": True,
+    },
 }
 
 EXTRA_IDS = ["minjun_teen", "minjun_adult", "coworker", "classmate_boy", "classmate_girl", "teacher", "academy_kid"]

@@ -1,0 +1,340 @@
+{
+  "series_id": "office_villain",
+  "title": "3일 읽씹 대리님, 3초 만에 답장",
+  "hook": "마법의 한 문장을 보냈다",
+  "source": "original",
+  "cover": [
+    4,
+    2
+  ],
+  "cover_line": {
+    "speaker": "sujin",
+    "text": "다 읽었잖아요!!"
+  },
+  "ask": "읽씹 박 대리님, 유죄? 무죄?\n댓글로 판결해주세요",
+  "teaser": "다음 화: 빌런 3호, 내 자료로 칭찬받는 선배",
+  "pages": [
+    {
+      "panels": [
+        {
+          "narration": "월요일부터 수요일까지, 옆 팀 대리님께 보낸 메시지.",
+          "weight": 1.15,
+          "chat": {
+            "title": "옆 팀 박 대리님",
+            "messages": [
+              {
+                "from": "me",
+                "text": "대리님, 매출 자료 부탁드려요!",
+                "time": "월 10:02",
+                "read": true
+              },
+              {
+                "from": "me",
+                "text": "혹시 확인하셨을까요?",
+                "time": "화 14:30",
+                "read": true
+              },
+              {
+                "from": "me",
+                "text": "대리님...?",
+                "time": "수 09:11",
+                "read": true
+              }
+            ]
+          }
+        },
+        {
+          "shot": "close",
+          "fx": "gloom",
+          "cast": [
+            {
+              "id": "sujin",
+              "expression": "tired",
+              "mark": "sweat"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "sujin",
+              "text": "(읽음... 읽음... 또 읽음...)"
+            }
+          ],
+          "sfx": {
+            "text": "읽씹",
+            "x": 0.84,
+            "y": 0.72,
+            "rot": 10
+          }
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "narration": "우리 회사 빌런 2호를 소개한다.",
+          "dex": {
+            "no": 2,
+            "id": "park_villain",
+            "expression": "smirk",
+            "name": "읽씹 장인",
+            "sub": "옆 팀 박 대리",
+            "stats": [
+              [
+                "읽는 속도",
+                100
+              ],
+              [
+                "답장 속도",
+                1
+              ],
+              [
+                "변명 실력",
+                97
+              ]
+            ],
+            "weak": "아직 밝혀지지 않음"
+          }
+        },
+        {
+          "narration": "직접 찾아가도 소용없다.",
+          "background": "office",
+          "shot": "medium",
+          "cast": [
+            {
+              "id": "sujin",
+              "expression": "sad",
+              "pose": "stand"
+            },
+            {
+              "id": "park_villain",
+              "expression": "smile",
+              "pose": "phone",
+              "flip": true
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "sujin",
+              "text": "대리님, 자료는요...?"
+            },
+            {
+              "speaker": "park_villain",
+              "text": "어? 나 답장 안 했어?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "narration": "변명은 매일 새로웠다.",
+          "shot": "medium",
+          "fx": "flash",
+          "cast": [
+            {
+              "id": "park_villain",
+              "expression": "smile",
+              "pose": "shrug"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "park_villain",
+              "text": "마음속으로는 답장했지~"
+            }
+          ]
+        },
+        {
+          "shot": "close",
+          "fx": "none",
+          "background": "office",
+          "cast": [
+            {
+              "id": "sujin",
+              "expression": "smile",
+              "mark": "sweat"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "sujin",
+              "text": "아하하... 마음속으로요..."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "narration": "그런데 점심 메뉴 단톡방에서는,",
+          "chat": {
+            "title": "점심 원정대 (6)",
+            "messages": [
+              {
+                "from": "them",
+                "name": "김 주임",
+                "text": "오늘 점심 뭐 먹을까요?",
+                "time": "11:58:01"
+              },
+              {
+                "from": "them",
+                "name": "박 대리",
+                "text": "저는 돈까스요!",
+                "time": "11:58:02"
+              }
+            ]
+          }
+        },
+        {
+          "shot": "close",
+          "fx": "fire",
+          "cast": [
+            {
+              "id": "sujin",
+              "expression": "angry",
+              "mark": "anger"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "sujin",
+              "text": "(돈까스엔 1초...?)"
+            }
+          ],
+          "sfx": {
+            "text": "1초",
+            "x": 0.84,
+            "y": 0.72,
+            "rot": 10
+          }
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "narration": "그래서 마법의 한 문장을 보냈다.",
+          "shot": "medium",
+          "fx": "sparkle",
+          "weight": 0.85,
+          "cast": [
+            {
+              "id": "sujin",
+              "expression": "smirk",
+              "pose": "phone"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "sujin",
+              "text": "(그렇다면 이건 어떨까)"
+            }
+          ]
+        },
+        {
+          "weight": 1.15,
+          "chat": {
+            "title": "옆 팀 박 대리님",
+            "messages": [
+              {
+                "from": "me",
+                "text": "답이 없으셔서, 금요일 임원 발표는 대리님이 하시는 걸로 알겠습니다 ^^",
+                "time": "14:00:00",
+                "read": true
+              },
+              {
+                "from": "them",
+                "text": "잠시만요!!!",
+                "time": "14:00:03"
+              },
+              {
+                "from": "them",
+                "text": "자료 지금 보냅니다",
+                "time": "14:00:09"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "narration": "읽씹 장인의 최고 기록, 3초.",
+          "shot": "medium",
+          "fx": "cider",
+          "cast": [
+            {
+              "id": "sujin",
+              "expression": "smile",
+              "pose": "shrug"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "sujin",
+              "text": "자료 잘 받았습니다~"
+            }
+          ],
+          "sfx": {
+            "text": "3초",
+            "x": 0.84,
+            "y": 0.72,
+            "rot": -8,
+            "color": [
+              40,
+              150,
+              130
+            ]
+          }
+        },
+        {
+          "narration": "그런데 다음 날, 회의실 화면에 낯익은 자료가 떴다.",
+          "shot": "close",
+          "fx": "focus",
+          "cast": [
+            {
+              "id": "sujin",
+              "expression": "shocked"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "sujin",
+              "text": "(저거 내가 만든 건데...?)"
+            }
+          ],
+          "sfx": {
+            "text": "두둥",
+            "x": 0.84,
+            "y": 0.72,
+            "rot": 10
+          }
+        }
+      ]
+    }
+  ],
+  "caption": "3일 동안 답장 한 번 없던 대리님이 3초 만에 답장했습니다.\n변명은 \"마음속으로는 답장했지~\"였는데, 점심 메뉴엔 1초 만에 답하시더라고요.\n그래서 딱 한 문장을 보냈습니다. 그 한 문장은 끝까지 넘겨서 확인하세요.\n읽씹 박 대리님, 유죄일까요 무죄일까요? 댓글로 판결해주세요!",
+  "hashtags": [
+    "#썰툰",
+    "#인스타툰",
+    "#우리회사빌런도감",
+    "#직장인공감",
+    "#읽씹",
+    "#회사생활",
+    "#사이다",
+    "#공감툰",
+    "#남의인생썰",
+    "#직장툰"
+  ],
+  "cover_override": {
+    "sfx": {
+      "text": "읽씹",
+      "x": 0.84,
+      "y": 0.72,
+      "rot": 10
+    }
+  }
+}

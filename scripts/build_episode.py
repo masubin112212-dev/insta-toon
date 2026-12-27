@@ -50,6 +50,8 @@ def validate_v2(ep: dict, series_ids: set[str]) -> None:
             assert len(p.get("narration", "")) <= 45, f"{tag} 내레이션이 너무 김"
             for ln in p.get("lines", []):
                 assert len(ln["text"]) <= 32, f"{tag} 대사가 너무 김: {ln['text']}"
+            if p.get("dex"):
+                assert p["dex"]["id"] in drawn.CHARACTERS, f"{tag} 도감 캐릭터 오류: {p['dex']['id']}"
 
 
 def main() -> None:
@@ -70,7 +72,7 @@ def main() -> None:
             cover_panel["cover_lines"] = [ep["cover_line"]]
         slides = [comic.render_cover(cover_panel, s["title"], ep_no, ep["title"], ep["hook"], seed=ep_no)]
         slides += [comic.render_page(pg, seed=ep_no * 100 + i) for i, pg in enumerate(ep["pages"])]
-        slides.append(comic.render_outro(ch["channel"], ep.get("teaser")))
+        slides.append(comic.render_outro(ch["channel"], ep.get("teaser"), ep.get("ask")))
     else:
         slides = None
     scenes = []

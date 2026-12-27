@@ -271,7 +271,8 @@ def render_card(card: dict, pw: int, ph: int) -> Image.Image:
 
 def render_chat(chat: dict, pw: int, ph: int) -> Image.Image:
     """메신저 대화 화면 컷 (레퍼런스 피드백 2026-12-27: 연애·관계 썰은 실제 대화 화면이 몰입을 만든다).
-    chat: {"title": "지은", "messages": [{"from": "them"|"me", "text": "..."}]}"""
+    chat: {"title": "지은", "messages": [{"from": "them"|"me", "text": "...",
+           "name": "보낸 사람(단톡방, 선택)", "time": "월 10:02(선택)", "read": true(선택, "읽음" 표시)}]}"""
     im = Image.new("RGB", (pw, ph), (186, 206, 224))
     d = ImageDraw.Draw(im)
     d.rectangle((0, 0, pw, 86), fill=(166, 188, 208))
@@ -287,10 +288,15 @@ def render_chat(chat: dict, pw: int, ph: int) -> Image.Image:
         bw = int(max(d.textlength(r, font=f) for r in rows) + 48)
         bh = lh * len(rows) + 30
         blocks.append((m, rows, bw, bh))
-    total = sum(b[3] + 22 for b in blocks)
+    sf = font(24)
+    name_h = 32
+    total = sum(b[3] + 22 + (name_h if b[0].get("name") else 0) for b in blocks)
     y = max(110, ph - total - 24)
     for m, rows, bw, bh in blocks:
         me = m.get("from") == "me"
+        if m.get("name") and not me:
+            d.text((110, y), clean(m["name"]), font=sf, fill=(70, 84, 104))
+            y += name_h
         if me:
             x0 = pw - bw - 30
             fill = (255, 235, 51)
@@ -301,7 +307,51 @@ def render_chat(chat: dict, pw: int, ph: int) -> Image.Image:
         d.rounded_rectangle((x0, y, x0 + bw, y + bh), radius=22, fill=fill)
         for j, r in enumerate(rows):
             d.text((x0 + 24, y + 15 + j * lh), r, font=f, fill=INK)
+        # 말풍선 옆 시간과 읽음 표시 (읽씹 소재용)
+        side = [(t, col) for t, col in (("읽음" if m.get("read") else "", (214, 60, 60)),
+                                        (clean(m.get("time", "")), (84, 98, 118))) if t]
+        ty = y + bh - 30 * len(side)
+        for t, col in side:
+            d.text((x0 - 12, ty) if me else (x0 + bw + 12, ty), t, font=sf, fill=col, anchor="ra" if me else "la")
+            ty += 30
         y += bh + 22
+    return im
+
+
+def render_dex(dex: dict, pw: int, ph: int, seed: int = 0) -> Image.Image:
+    """빌런 도감 카드 컷 (레퍼런스 피드백 2026-12-28: 빌런을 뚜렷한 유형으로 캐릭터화).
+    dex: {"no": 2, "id": "park_villain", "expression": "smirk", "name": "읽씹 장인", "sub": "옆 팀 박 대리",
+          "stats": [["읽는 속도", 100], ...], "weak": "약점 한 줄"}"""
+    im = Image.new("RGB", (pw, ph), (255, 244, 214))
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, pw, 72), fill=(214, 60, 60))
+    d.text((30, 36), f"빌런 도감 No.{dex['no']}", font=font(38), fill=WHITE_, anchor="lm")
+    top, pad = 72 + 24, 28
+    side = min(ph - top - pad, int(pw * 0.4))
+    face = render_panel({"shot": "close", "fx": "tint",
+                         "cast": [{"id": dex["id"], "expression": dex.get("expression", "smirk")}]}, side, side, seed)
+    im.paste(face, (pad, top))
+    d.rectangle((pad, top, pad + side, top + side), outline=INK, width=5)
+    x, right = pad + side + 34, pw - 34
+    d.text((x, top - 6), clean(dex["name"]), font=font(62, sfx=True), fill=INK)
+    d.text((x, top + 70), clean(dex.get("sub", "")), font=font(32), fill=(110, 100, 110))
+    f = font(30)
+    stats = dex.get("stats", [])[:3]
+    weak = dex.get("weak")
+    y0, y1 = top + 128, top + side - (50 if weak else 0)
+    step = (y1 - y0) / max(1, len(stats))
+    label_w = max((d.textlength(clean(n), font=f) for n, _ in stats), default=0) + 20
+    for i, (name, v) in enumerate(stats):
+        cy = int(y0 + step * (i + 0.5))
+        d.text((x, cy), clean(name), font=f, fill=INK, anchor="lm")
+        bx, bx1 = x + label_w, right - 70
+        d.rounded_rectangle((bx, cy - 13, bx1, cy + 13), radius=13, fill=WHITE_, outline=INK, width=3)
+        w = max(26, (bx1 - bx) * v / 100)
+        d.rounded_rectangle((bx, cy - 13, bx + w, cy + 13), radius=13,
+                            fill=(240, 90, 80) if v >= 50 else (120, 170, 230), outline=INK, width=3)
+        d.text((right, cy), str(v), font=f, fill=INK, anchor="rm")
+    if weak:
+        d.text((x, top + side), clean("약점: " + weak), font=f, fill=(214, 60, 60), anchor="ls")
     return im
 
 
@@ -309,6 +359,8 @@ def render_panel(p: dict, pw: int, ph: int, seed: int = 0) -> Image.Image:
     """한 컷을 pw x ph 크기로 그린다 (말풍선 포함)."""
     if p.get("chat"):
         return render_chat(p["chat"], pw, ph)
+    if p.get("dex"):
+        return render_dex(p["dex"], pw, ph, seed)
     if p.get("card"):
         return render_card(p["card"], pw, ph)
     shot = p.get("shot", "wide")
@@ -527,10 +579,19 @@ def render_cover(panel: dict, series_title: str, ep_no: int, title: str, hook: s
     return canvas
 
 
-def render_outro(channel: dict, teaser: str | None = None) -> Image.Image:
+def render_outro(channel: dict, teaser: str | None = None, ask: str | None = None) -> Image.Image:
     canvas = Image.new("RGB", (W, H), (255, 241, 201))
     d = ImageDraw.Draw(canvas)
     y = 380
+    if ask:  # 독자에게 던지는 판결 질문 (레퍼런스 피드백 2026-12-28: 독자가 배심원이 되는 참여형 마무리)
+        y = 150
+        af = font(50)
+        rows = wrap(d, ask, af, W - 260)
+        bh = len(rows) * 70 + 60
+        d.rounded_rectangle((90, y, W - 90, y + bh), radius=40, fill=(255, 255, 255), outline=INK, width=5)
+        for j, r in enumerate(rows):
+            d.text((W / 2, y + 30 + j * 70 + 35), r, font=af, fill=INK, anchor="mm")
+        y += bh + 110
     if teaser:
         tf = font(46)
         for r in wrap(d, teaser, tf, W - 200):
