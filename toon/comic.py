@@ -25,7 +25,7 @@ MARGIN = 44
 GUTTER = 30
 
 SHOTS = ["wide", "medium", "close"]
-FX = ["none", "focus", "gloom", "flash", "sparkle", "tint", "fire", "cider"]
+FX = ["none", "focus", "gloom", "flash", "sparkle", "tint", "fire", "cider", "snow"]
 MARKS = ["none", "sweat", "anger", "surprise", "question", "dots", "heart", "sparkle"]
 
 FONT_TEXT = str(ROOT / "fonts" / "Jua-Regular.ttf")
@@ -123,6 +123,15 @@ def fx_background(kind: str, w: int, h: int, cx: float, cy: float, seed: int = 0
             x, y, r = rng.uniform(0, w), rng.uniform(0, h), rng.uniform(5, 22) * S
             d.ellipse((x - r, y - r, x + r, y + r), fill=(214, 248, 240), outline=(255, 255, 255), width=int(3 * S))
             d.arc((x - r * 0.6, y - r * 0.6, x + r * 0.2, y + r * 0.2), 190, 260, fill=(255, 255, 255), width=int(3 * S))
+        return im
+    if kind == "snow":  # 눈 오는 낮 (2026-12-29)
+        im = Image.new("RGBA", (w, h), (186, 214, 240, 255))
+        d = ImageDraw.Draw(im)
+        d.ellipse((-w * 0.3, h * 0.72, w * 0.75, h * 1.5), fill=(238, 245, 252))
+        d.ellipse((w * 0.35, h * 0.66, w * 1.4, h * 1.5), fill=(250, 252, 255))
+        for _ in range(70):
+            x, y, r = rng.uniform(0, w), rng.uniform(0, h * 0.85), rng.uniform(3, 9) * S
+            d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255))
         return im
     if kind == "tint":
         return Image.new("RGBA", (w, h), (226, 238, 250, 255))
@@ -322,12 +331,132 @@ def render_dex(dex: dict, pw: int, ph: int, seed: int = 0) -> Image.Image:
     return im
 
 
+DOODLES = ["academy", "snow_outside", "snowman"]
+
+
+def _doodle(kind: str, w: int, h: int, seed: int = 0) -> Image.Image:
+    """그림일기 안에 들어가는 크레파스 그림. 아이가 그린 것처럼 일부러 서툴게 그린다."""
+    q = 2
+    im = Image.new("RGB", (w * q, h * q), (255, 255, 252))
+    d = ImageDraw.Draw(im)
+    u = min(w, h) * q / 100
+    cx = w * q / 2
+    lw = max(3, int(1.7 * u))
+    line = (62, 54, 60)
+    rng = random.Random(seed)
+
+    def scribble(x0, y0, x1, y1, col):  # 지그재그로 칠한 면
+        pts, y, left = [], y0, True
+        while y < y1:
+            pts.append(((x0 if left else x1) + rng.uniform(-2, 2) * u, y))
+            y, left = y + 2.6 * u, not left
+        d.line(pts, fill=col, width=int(2.2 * u), joint="curve")
+
+    def kid(x, y, k, top, smile, hair=(40, 36, 44), glasses=True, long=False):
+        """x: 가운데, y: 발끝, k: 크기"""
+        for sx in (-1, 1):
+            d.line([(x + sx * 4 * k, y - 16 * k), (x + sx * 5 * k, y)], fill=line, width=lw)
+            d.line([(x + sx * 5 * k, y - 28 * k), (x + sx * 15 * k, y - (34 if smile else 20) * k)], fill=line, width=lw)
+        d.polygon([(x - 6 * k, y - 32 * k), (x + 6 * k, y - 32 * k), (x + 10 * k, y - 14 * k), (x - 10 * k, y - 14 * k)],
+                  fill=top, outline=line, width=lw)
+        hy, hr = y - 44 * k, 13 * k
+        d.rounded_rectangle((x - hr * 1.2, hy - hr * 1.2, x + hr * 1.2, hy + hr * (1.7 if long else 0.9)), radius=hr, fill=hair)
+        d.ellipse((x - hr * .95, hy - hr * .7, x + hr * .95, hy + hr), fill=(255, 226, 206), outline=line, width=lw)
+        for sx in (-1, 1):
+            ex = x + sx * 5 * k
+            d.ellipse((ex - 1.4 * k, hy - 1.4 * k, ex + 1.4 * k, hy + 1.4 * k), fill=line)
+            if glasses:
+                d.ellipse((ex - 4 * k, hy - 4 * k, ex + 4 * k, hy + 4 * k), outline=line, width=max(2, lw // 2))
+        if smile:
+            d.arc((x - 5 * k, hy + 1 * k, x + 5 * k, hy + 9 * k), 20, 160, fill=(214, 60, 60), width=lw)
+        else:
+            d.line([(x - 4 * k, hy + 7 * k), (x + 4 * k, hy + 7 * k)], fill=line, width=lw)
+
+    def flakes(x0, y0, x1, y1, n):
+        for _ in range(n):
+            x, y, a = rng.uniform(x0, x1), rng.uniform(y0, y1), 1.8 * u
+            for ang in (0, 60, 120):
+                t = math.radians(ang)
+                d.line([(x - a * math.cos(t), y - a * math.sin(t)), (x + a * math.cos(t), y + a * math.sin(t))],
+                       fill=(110, 170, 230), width=max(2, int(0.7 * u)))
+
+    hh = h * q
+    if kind == "snowman":
+        flakes(0, 4 * u, w * q, hh * 0.6, 22)
+        scribble(0, hh - 12 * u, w * q, hh, (190, 216, 240))
+        for yy, rr in ((hh - 20 * u, 13 * u), (hh - 41 * u, 10 * u)):
+            d.ellipse((cx - rr, yy - rr, cx + rr, yy + rr), fill=(255, 255, 255), outline=line, width=lw)
+        hy = hh - 42 * u
+        for sx in (-1, 1):
+            d.ellipse((cx + sx * 4 * u - u, hy - 2 * u, cx + sx * 4 * u + u, hy), fill=line)
+            d.line([(cx + sx * 12 * u, hh - 23 * u), (cx + sx * 18 * u, hh - 31 * u)], fill=(130, 90, 60), width=lw)
+        d.polygon([(cx, hy + u), (cx + 9 * u, hy + 3 * u), (cx, hy + 5 * u)], fill=(245, 140, 50))
+        kid(cx - 32 * u, hh - 6 * u, u * 0.85, (164, 226, 206), True)
+        kid(cx + 32 * u, hh - 6 * u, u * 1.05, (222, 196, 150), True, (120, 78, 52), False, True)
+    else:
+        scribble(0, hh - 10 * u, w * q, hh, (226, 206, 176))
+        d.rectangle((cx - 46 * u, 8 * u, cx - 2 * u, 32 * u), fill=(120, 170, 140), outline=line, width=lw)  # 칠판
+        for i in range(3):
+            d.line([(cx - 41 * u, (14 + i * 6) * u), (cx - (12 + i * 6) * u, (14 + i * 6) * u)], fill=(255, 255, 255), width=lw // 2)
+        kid(cx + 6 * u, hh - 14 * u, u * 1.15, (164, 226, 206), False)
+        d.rectangle((cx - 16 * u, hh - 31 * u, cx + 28 * u, hh - 25 * u), fill=(226, 176, 110), outline=line, width=lw)
+        for sx in (-12, 24):
+            d.line([(cx + sx * u, hh - 25 * u), (cx + sx * u, hh - 6 * u)], fill=line, width=lw)
+        if kind == "snow_outside":  # 상상한 눈: 구름 모양 생각 풍선 안에만 내린다
+            bx, by = cx + 24 * u, 20 * u
+            for ox, oy, rr in ((-12, 0, 13), (4, -5, 15), (17, 2, 12), (3, 6, 13)):
+                d.ellipse((bx + (ox - rr) * u, by + (oy - rr) * u, bx + (ox + rr) * u, by + (oy + rr) * u), fill=(224, 238, 252))
+            flakes(bx - 16 * u, by - 10 * u, bx + 20 * u, by + 10 * u, 9)
+        else:
+            tx, ty, rr = cx + 34 * u, 20 * u, 10 * u  # 시계
+            d.ellipse((tx - rr, ty - rr, tx + rr, ty + rr), fill=(255, 250, 220), outline=line, width=lw)
+            d.line([(tx, ty - 7 * u), (tx, ty), (tx + 5 * u, ty + 2 * u)], fill=(214, 60, 60), width=lw)
+    return wobble(im, amp=1.1 * u, seed=seed).resize((w, h), Image.LANCZOS)
+
+
+def render_diary(di: dict, pw: int, ph: int, seed: int = 0) -> Image.Image:
+    """그림일기 컷 (레퍼런스 피드백 2026-12-29: 아이의 하루를 꾸미지 않고 기록하듯 보여준다).
+    di: {"day": "방학 1일째", "weather": "맑음", "doodle": "academy", "text": "일기 글", "note": "빨간 펜 한 줄(선택)"}"""
+    im = Image.new("RGB", (pw, ph), (255, 251, 236))
+    d = ImageDraw.Draw(im)
+    grid = (206, 190, 160)
+    hf = font(34)
+    d.rectangle((0, 0, pw, 74), fill=(255, 238, 190))
+    d.line([(0, 74), (pw, 74)], fill=grid, width=4)
+    d.text((34, 37), clean(di.get("day", "")), font=hf, fill=INK, anchor="lm")
+    d.text((pw - 34, 37), clean("날씨: " + di.get("weather", "맑음")), font=hf, fill=INK, anchor="rm")
+    pad = 28
+    dw, dh = int(pw * 0.44), ph - 74 - pad * 2
+    im.paste(_doodle(di.get("doodle", "academy"), dw, dh, seed), (pad, 74 + pad))
+    d.rectangle((pad, 74 + pad, pad + dw, 74 + pad + dh), outline=INK, width=4)
+    x0, x1 = pad * 2 + dw, pw - pad
+    f = font(38)
+    rows = wrap(d, di["text"], f, x1 - x0 - 12)
+    notes = wrap(d, di["note"], f, x1 - x0 - 50) if di.get("note") else []
+    lh = min(64, dh // max(1, len(rows) + len(notes) + (1 if notes else 0)))
+    y = 74 + pad
+    while y + lh <= 74 + pad + dh + 2:  # 줄 노트
+        y += lh
+        d.line([(x0, y), (x1, y)], fill=grid, width=2)
+    for j, r in enumerate(rows):
+        d.text((x0 + 6, 74 + pad + (j + 1) * lh - 8), r, font=f, fill=INK, anchor="ls")
+    if notes:
+        by1 = 74 + pad + dh
+        by0 = by1 - lh * len(notes) - 24
+        d.rounded_rectangle((x0, by0, x1, by1), radius=22, fill=(255, 251, 236), outline=(222, 54, 44), width=5)
+        for j, r in enumerate(notes):
+            d.text(((x0 + x1) / 2, by0 + 12 + (j + 0.5) * lh), r, font=f, fill=(222, 54, 44), anchor="mm")
+    return im
+
+
 def render_panel(p: dict, pw: int, ph: int, seed: int = 0) -> Image.Image:
     """한 컷을 pw x ph 크기로 그린다 (말풍선 포함)."""
     if p.get("chat"):
         return render_chat(p["chat"], pw, ph)
     if p.get("dex"):
         return render_dex(p["dex"], pw, ph, seed)
+    if p.get("diary"):
+        return render_diary(p["diary"], pw, ph, seed)
     if p.get("card"):
         return render_card(p["card"], pw, ph)
     shot = p.get("shot", "wide")

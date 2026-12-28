@@ -50,6 +50,8 @@ def validate_v2(ep: dict, series_ids: set[str]) -> None:
             assert len(p.get("narration", "")) <= 45, f"{tag} 내레이션이 너무 김"
             for ln in p.get("lines", []):
                 assert len(ln["text"]) <= 32, f"{tag} 대사가 너무 김: {ln['text']}"
+            if p.get("diary"):
+                assert p["diary"].get("doodle", "academy") in comic.DOODLES, f"{tag} 일기 그림 오류"
             if p.get("dex"):
                 assert p["dex"]["id"] in drawn.CHARACTERS, f"{tag} 도감 캐릭터 오류: {p['dex']['id']}"
 

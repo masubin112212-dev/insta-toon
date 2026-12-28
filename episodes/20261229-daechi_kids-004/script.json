@@ -1,0 +1,264 @@
+{
+  "series_id": "daechi_kids",
+  "title": "방학 일기에 학원만 적었더니",
+  "hook": "엄마가 빨간 펜으로 한 줄을 남겼다",
+  "source": "original",
+  "cover": [
+    1,
+    1
+  ],
+  "cover_override": {
+    "shot": "close",
+    "fx": "gloom",
+    "background": "plain",
+    "cast": [
+      {
+        "id": "seoa",
+        "expression": "cry"
+      }
+    ]
+  },
+  "cover_line": {
+    "speaker": "seoa",
+    "text": "이거 방학 맞아요?"
+  },
+  "ask": "어릴 적 방학 일기,\n밀려서 써봤다 vs 매일 썼다",
+  "teaser": "다음 화: 새해 목표를 엄마가 대신 정했다",
+  "pages": [
+    {
+      "recap": "산타 덕에 학원 하나를 뺀 서아. 대신 하루 6시간 특강이 생겼다.",
+      "panels": [
+        {
+          "narration": "겨울방학 첫날, 아침 8시 50분.",
+          "background": "academy_room",
+          "shot": "medium",
+          "cast": [
+            {
+              "id": "academy_kid",
+              "expression": "tired",
+              "pose": "desk",
+              "tag": "학원 친구 유주"
+            },
+            {
+              "id": "seoa",
+              "expression": "tired",
+              "pose": "desk"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "academy_kid",
+              "text": "서아야, 방학 축하해..."
+            },
+            {
+              "speaker": "seoa",
+              "text": "...여기서?"
+            }
+          ]
+        },
+        {
+          "shot": "medium",
+          "fx": "flash",
+          "cast": [
+            {
+              "id": "teacher",
+              "expression": "smile",
+              "pose": "point"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "teacher",
+              "text": "6시간 특강, 쉬는 시간은 두 번!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "narration": "방학 숙제는 일기 쓰기. 나는 있는 그대로 썼다.",
+          "diary": {
+            "day": "방학 1일째",
+            "weather": "모름",
+            "doodle": "academy",
+            "text": "오늘은 특강을 6시간 들었다. 점심은 삼각김밥이었다. 참 재미있었다고 쓰면 거짓말이다."
+          }
+        },
+        {
+          "shot": "close",
+          "background": "home",
+          "cast": [
+            {
+              "id": "seoa",
+              "expression": "neutral"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "seoa",
+              "text": "(거짓말은 나쁜 거니까)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "diary": {
+            "day": "방학 2일째",
+            "weather": "모름",
+            "doodle": "academy",
+            "text": "어제와 같다."
+          }
+        },
+        {
+          "diary": {
+            "day": "방학 3일째",
+            "weather": "눈이 왔다고 한다",
+            "doodle": "snow_outside",
+            "text": "첫눈이 왔다고 한다. 우리 교실에는 창문이 없다."
+          }
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "narration": "그날 밤, 엄마가 내 일기장을 펼쳤다.",
+          "background": "home",
+          "shot": "medium",
+          "cast": [
+            {
+              "id": "seoa_mom",
+              "expression": "shocked",
+              "pose": "desk"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "seoa_mom",
+              "text": "(눈이... 왔다고 한다?)"
+            }
+          ]
+        },
+        {
+          "shot": "close",
+          "fx": "gloom",
+          "cast": [
+            {
+              "id": "seoa_mom",
+              "expression": "sad"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "seoa_mom",
+              "text": "(눈 오면 제일 먼저 뛰어나가던 애가...)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "narration": "다음 날 아침, 엄마가 이상한 말을 했다.",
+          "background": "home",
+          "shot": "medium",
+          "cast": [
+            {
+              "id": "seoa_mom",
+              "expression": "smile",
+              "pose": "point"
+            },
+            {
+              "id": "seoa",
+              "expression": "shocked",
+              "pose": "stand"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "seoa_mom",
+              "text": "오늘 특강 쉬자!"
+            },
+            {
+              "speaker": "seoa",
+              "text": "엄마... 어디 아파?"
+            }
+          ]
+        },
+        {
+          "narration": "눈은 생각보다 차가웠고, 생각보다 재미있었다.",
+          "shot": "medium",
+          "fx": "snow",
+          "cast": [
+            {
+              "id": "seoa",
+              "expression": "smile",
+              "pose": "shrug"
+            },
+            {
+              "id": "seoa_mom",
+              "expression": "smile",
+              "pose": "stand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "narration": "그날 일기에는 쓸 말이 많았다. 그런데 다음 날,",
+          "weight": 1.15,
+          "diary": {
+            "day": "방학 4일째",
+            "weather": "눈!!!",
+            "doodle": "snowman",
+            "text": "눈사람을 만들었다. 눈사람은 학원에 안 다닌다. 부러웠다.",
+            "note": "빠진 6시간은\n토요일 보강! - 엄마"
+          }
+        },
+        {
+          "shot": "close",
+          "fx": "focus",
+          "cast": [
+            {
+              "id": "seoa",
+              "expression": "shocked"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "seoa",
+              "text": "(눈사람은 보강도 없는데...)"
+            }
+          ],
+          "sfx": {
+            "text": "보강",
+            "x": 0.84,
+            "y": 0.72,
+            "rot": 10
+          }
+        }
+      ]
+    }
+  ],
+  "caption": "방학 숙제로 쓴 일기에 놀러 간 이야기가 한 줄도 없었습니다.\n초6 서아의 3일째 일기는 \"첫눈이 왔다고 한다. 우리 교실에는 창문이 없다.\"\n그걸 본 엄마가 다음 날 특강을 하루 빼줬는데, 일기장 끝에 빨간 글씨가 남아 있었어요.\n여러분은 방학 일기 매일 쓰는 편이었나요, 개학 전날 몰아 쓰는 편이었나요?",
+  "hashtags": [
+    "#썰툰",
+    "#인스타툰",
+    "#대치동키즈생존기",
+    "#겨울방학",
+    "#방학특강",
+    "#그림일기",
+    "#초등학생",
+    "#학원",
+    "#공감툰",
+    "#남의인생썰"
+  ]
+}
