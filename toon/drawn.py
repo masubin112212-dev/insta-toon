@@ -41,6 +41,7 @@ CHARACTERS: dict[str, dict] = {
         "backpack": (40, 56, 110),
     },
     "seoa_mom": {
+        "hair_len": 70,
         "skin": (255, 224, 200), "hair": (120, 78, 52), "hair_style": "wavy",
         "eyes": "round", "height": 1.02, "lashes": True,
         "outfit": "trench", "top": (222, 196, 150), "inner": (250, 250, 250),
@@ -72,6 +73,7 @@ CHARACTERS: dict[str, dict] = {
         "pants": (60, 66, 84), "shoes": (250, 250, 250),
     },
     "teacher": {
+        "age": "old",
         "skin": (246, 214, 186), "hair": (90, 86, 90), "hair_style": "short",
         "eyes": "narrow", "height": 1.06, "glasses": True,
         "outfit": "cardigan", "top": (120, 100, 70), "inner": (240, 240, 230),
@@ -109,6 +111,7 @@ CHARACTERS: dict[str, dict] = {
         "phone": True,
     },
     "yuna": {  # 지우의 절친
+        "bangs": "part",
         "skin": (255, 226, 204), "hair": (200, 150, 90), "hair_style": "bob",
         "eyes": "round", "height": 0.98, "lashes": True,
         "outfit": "trench", "top": (110, 130, 110), "inner": (250, 246, 236),
@@ -122,6 +125,7 @@ CHARACTERS: dict[str, dict] = {
         "pants": (70, 70, 90), "shoes": (60, 50, 50), "lanyard": True,
     },
     "boss_villain": {  # 빌런 부장
+        "build": "heavy", "age": "old",
         "skin": (240, 206, 176), "hair": (70, 66, 70), "hair_style": "buzz",
         "eyes": "narrow", "height": 1.08,
         "outfit": "suit", "top": (90, 70, 60), "inner": (240, 236, 220),
