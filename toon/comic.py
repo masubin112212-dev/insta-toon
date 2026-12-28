@@ -14,7 +14,7 @@ import random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-from . import drawn
+from . import drawn, figure, scenes
 from .config import ROOT
 
 W, H = 1080, 1350
@@ -171,14 +171,14 @@ def draw_mark(d, kind: str, hx: float, hy: float, R: float, dr: int) -> None:
     elif kind in ("surprise", "question"):
         ch = "!" if kind == "surprise" else "?"
         f = font(int(R * 0.7), sfx=True)
-        x, y = hx + dr * R * 0.9, hy - R * 1.25
+        x, y = hx + dr * R * 1.12, hy - R * 0.55  # 말풍선에 가리지 않게 머리 옆에 둔다
         d.text((x, y), ch * (2 if kind == "surprise" else 1), font=f, fill=(240, 70, 60) if ch == "!" else (70, 110, 220),
                stroke_width=int(4 * S), stroke_fill=WHITE_, anchor="mm")
     elif kind == "dots":
-        y = hy - R * 1.25
+        y = hy - R * 0.45
         for i in range(3):
-            x = hx - R * 0.35 + i * R * 0.35
-            d.ellipse((x - R * 0.06, y - R * 0.06, x + R * 0.06, y + R * 0.06), fill=INK)
+            x = hx + dr * R * (1.02 + i * 0.22)
+            d.ellipse((x - R * 0.06, y - R * 0.06, x + R * 0.06, y + R * 0.06), fill=INK, outline=WHITE_, width=int(2 * S))
     elif kind == "heart":
         x, y, s = hx + dr * R * 0.95, hy - R * 0.9, R * 0.18
         d.ellipse((x - s, y - s, x, y), fill=(250, 90, 120))
@@ -193,55 +193,22 @@ WHITE_ = (255, 255, 255)
 
 
 # ---------------------------------------------------------------- 컷
-def _shot_params(shot: str, ph: float, n: int, pw: float = 992) -> tuple[float, float]:
-    """(scale, cy_target) 반환. 샷 크기에 맞춰 인물 크기와 머리 높이를 정한다.
-    큰 컷(한 장 1컷)에서도 인물이 과하게 커지지 않도록 너비 기준 상한을 둔다."""
+PROPS = {"office": "laptop", "cafe": "cup", "home": "cup"}  # 책상 자세에서 책상 위에 놓을 물건 (나머지는 책)
+
+
+def _place(c: dict, shot: str, n: int, pw: int, ph: int, zoom: float = 1.0, talk: int = 0) -> tuple[float, float]:
+    """(단위당 픽셀, 턱 끝의 y). 머리 높이가 200 단위다. 말풍선이 놓일 위쪽을 비워 둔다."""
     if shot == "close":
-        return min(ph * 0.62 / 256, pw * 0.5 / 256), ph * 0.55
-    if shot == "medium":
-        sc = min(ph * 0.74 / 403, pw * 0.6 / 403) * (0.92 if n > 1 else 1.0)
-        return sc, ph * 0.43 + max(0.0, (ph - 600) * 0.3)
-    return min(ph * 0.74 / 523, pw * 0.34 / 523 * 2), None  # wide: 바닥 기준
-
-
-def _ground_for(c: dict, pose: str, scale: float, cy: float) -> float:
-    k = scale * c.get("height", 1.0)
-    R = 128 * k
-    seated = pose in ("sit", "desk")
-    hip_from_ground = 105 * k if seated else 120 * k
-    neck = cy + R * 0.82
-    hip = neck + 170 * k
-    return hip + hip_from_ground
-
-
-def _head(c: dict, pose: str, scale: float, ground: float) -> tuple[float, float]:
-    k = scale * c.get("height", 1.0)
-    R = 128 * k
-    seated = pose in ("sit", "desk")
-    hip = ground - (105 * k if seated else 120 * k)
-    neck = hip - 170 * k
-    return neck - R * 0.82, R
-
-
-def _bg_crop(name: str, pw: int, ph: int, shot: str) -> Image.Image:
-    full = drawn.background(name)  # W*S x H*S
-    fw, fh = full.size
-    tw, th = pw * S, ph * S
-    k = tw / fw
-    scaled = full.resize((tw, int(fh * k)), Image.LANCZOS)
-    if shot == "wide":
-        bottom = int(scaled.height * 0.95)
+        k, chin = min(ph * 0.52, pw * 0.42) / 200, 0.80
     elif shot == "medium":
-        bottom = int(scaled.height * 0.78)
+        k, chin = min(ph * 0.36, pw * (0.30 if n > 1 else 0.34)) / 200, 0.62
     else:
-        bottom = int(scaled.height * 0.66)
-    top = max(0, bottom - th)
-    crop = scaled.crop((0, top, tw, top + th))
-    if crop.height < th:
-        canvas = Image.new("RGBA", (tw, th), scaled.getpixel((5, 5)))
-        canvas.paste(crop, (0, 0))
-        crop = canvas
-    return crop
+        k, chin = min(ph * 0.25, pw * 0.24) / 200, 0.50
+    k *= zoom
+    chin = (chin + (0.05 if talk > 1 and shot != "close" else 0)) * ph  # 대사가 많으면 조금 내려 자리를 만든다
+    if ph > 700 and shot != "close":  # 세로로 긴 컷은 인물을 아래로 내려 빈 바닥을 줄인다
+        chin = max(chin, ph - (430 if shot == "medium" else figure.ground_units({}) + 40) * k)
+    return k, chin + (1.0 - c.get("height", 1.0)) * 330 * k * (0.35 if shot == "close" else 1)
 
 
 def render_card(card: dict, pw: int, ph: int) -> Image.Image:
@@ -329,7 +296,7 @@ def render_dex(dex: dict, pw: int, ph: int, seed: int = 0) -> Image.Image:
     top, pad = 72 + 24, 28
     side = min(ph - top - pad, int(pw * 0.4))
     face = render_panel({"shot": "close", "fx": "tint",
-                         "cast": [{"id": dex["id"], "expression": dex.get("expression", "smirk")}]}, side, side, seed)
+                         "cast": [{"id": dex["id"], "expression": dex.get("expression", "smirk"), "zoom": 1.3}]}, side, side, seed)
     im.paste(face, (pad, top))
     d.rectangle((pad, top, pad + side, top + side), outline=INK, width=5)
     x, right = pad + side + 34, pw - 34
@@ -367,48 +334,36 @@ def render_panel(p: dict, pw: int, ph: int, seed: int = 0) -> Image.Image:
     fx = p.get("fx", "none")
     cast = p.get("cast", [])
     n = len(cast)
-    scale, cy_t = _shot_params(shot, ph, n, pw)
-    default_x = {1: [0.5], 2: [0.28, 0.72]}.get(n, [])
-
-    placements = []
+    default_x = {1: [0.5], 2: [0.27, 0.73]}.get(n, [])
+    placements = []  # (대본 항목, 캐릭터, 얼굴 중심 x, 얼굴 중심 y, 머리 반지름, 단위당 픽셀, 턱 y)
     for i, m in enumerate(cast):
         c = drawn.CHARACTERS[m["id"]]
-        x = m.get("x", default_x[i] if i < len(default_x) else 0.5)
-        pose = m.get("pose", "stand")
-        sc = scale * m.get("zoom", 1.0)
-        if cy_t is None:
-            ground = ph * 0.97
-        else:
-            ground = _ground_for(c, pose, sc, cy_t + (ph * 0.04 if c.get("height", 1) < 0.95 else 0))
-        placements.append((m, c, x * pw, ground, sc, pose))
+        x = m.get("x", default_x[i] if i < len(default_x) else 0.5) * pw
+        k, chin = _place(c, shot, n, pw, ph, m.get("zoom", 1.0), len(p.get("lines", [])))
+        placements.append((m, c, x, chin - 105 * k, 105 * k, k, chin))
 
     # 배경
-    head_cx = sum(pl[2] for pl in placements) / n if n else pw / 2
-    if fx != "none" or p.get("background", "plain") == "plain":
-        hy = _head(placements[0][1], placements[0][5], placements[0][4], placements[0][3])[0] if n else ph / 2
-        im = fx_background(fx if fx != "none" else "tint", pw * S, ph * S, head_cx * S, hy * S, seed)
+    name = p.get("background", "plain")
+    room = fx == "none" and name != "plain"
+    if room:
+        im = scenes.render(name, pw, ph, shot).resize((pw * S, ph * S), Image.BICUBIC).convert("RGBA")
     else:
-        im = _bg_crop(p["background"], pw, ph, shot)
+        hx = sum(pl[2] for pl in placements) / n if n else pw / 2
+        hy = placements[0][3] if n else ph / 2
+        im = fx_background(fx if fx != "none" else "tint", pw * S, ph * S, hx * S, hy * S, seed)
 
-    d = ImageDraw.Draw(im)
-    for m, c, cx, ground, sc, pose in placements:
-        flip = m.get("flip", cx > pw / 2)
-        drawn.draw_character(im, m["id"], cx, ground, m.get("expression", "neutral"), pose,
-                             scale=sc, flip=flip, view=m.get("view", "front"))
-        d = ImageDraw.Draw(im)
-        mark = m.get("mark", "none")
-        if mark != "none":
-            hy, R = _head(c, pose, sc, ground)
-            draw_mark(d, mark, cx * S, hy * S, R * S, -1 if flip else 1)
+    light = scenes.NIGHT_LIGHT if room and name in scenes.NIGHT else None
+    for m, c, x, hy, R, k, chin in placements:
+        flip = m.get("flip", x > pw / 2)
+        figure.draw(im, c, x * S, chin * S, k * S, m.get("expression", "neutral"), m.get("pose", "stand"),
+                    flip, m.get("view", "front"), PROPS.get(name, "book"), min_lw=2.6 * S, light=light)
+        if m.get("mark", "none") != "none":
+            draw_mark(ImageDraw.Draw(im), m["mark"], x * S, hy * S, R * S, -1 if flip else 1)
 
-    im = wobble(im.convert("RGB"), amp=1.6 * S, seed=seed)
+    im = wobble(im.convert("RGB"), amp=0.8 * S, seed=seed)
     im = im.resize((pw, ph), Image.LANCZOS)
 
-    # 말풍선
-    heads = {}
-    for m, c, cx, ground, sc, pose in placements:
-        hy, R = _head(c, pose, sc, ground)
-        heads[m["id"]] = (cx, hy, R)
+    heads = {m["id"]: (x, hy, R) for m, c, x, hy, R, k, chin in placements}
     _name_tags(im, placements, pw, ph)
     _bubbles(im, p.get("lines", []), heads, pw, ph)
     if p.get("sfx"):
@@ -420,10 +375,9 @@ def _name_tags(im: Image.Image, placements: list, pw: int, ph: int) -> None:
     """처음 나오는 인물 옆에 이름표 (레퍼런스 피드백 2026-12-26: 고정 캐릭터를 빨리 각인시키기)."""
     d = ImageDraw.Draw(im)
     f = font(30 if ph > 700 else 26)
-    for m, c, cx, ground, sc, pose in placements:
+    for m, c, cx, hy, R, k, chin in placements:
         if not m.get("tag"):
             continue
-        hy, R = _head(c, pose, sc, ground)
         text = clean(m["tag"])
         tw = d.textlength(text, font=f)
         flip = m.get("flip", cx > pw / 2)
@@ -437,8 +391,8 @@ def _name_tags(im: Image.Image, placements: list, pw: int, ph: int) -> None:
 def _bubbles(im: Image.Image, lines: list[dict], heads: dict, pw: int, ph: int) -> None:
     d = ImageDraw.Draw(im)
     f = font(40 if ph > 700 else 36)
-    y = 22
-    used_side = {}
+    boxes = []
+    pair = len({ln.get("speaker") for ln in lines[:3]} & set(heads)) > 1  # 두 사람이 말하면 좌우 반씩 쓴다
     for i, ln in enumerate(lines[:3]):
         text = ln["text"].strip()
         spk = ln.get("speaker")
@@ -451,16 +405,21 @@ def _bubbles(im: Image.Image, lines: list[dict], heads: dict, pw: int, ph: int) 
             side = "left" if i % 2 == 0 else "right"
         else:
             side = "left" if hx < pw / 2 else "right"
-        rows = wrap(d, text, f, int(pw * 0.52))
+        rows = wrap(d, text, f, int(pw * (0.38 if pair else 0.52)))
         lh = int(f.size * 1.28)
         bw = int(max(d.textlength(r, font=f) for r in rows) + 64)
         bh = lh * len(rows) + 40
-        if hx is not None:
+        if hx is not None and pair:
+            lo, hi = (16, pw / 2 - bw - 8) if side == "left" else (pw / 2 + 8, pw - bw - 16)
+            x0 = int(min(max(hx - bw / 2, lo), hi))
+        elif hx is not None:
             x0 = int(min(max(hx - bw / 2 + (-60 if side == "left" else 60), 16), pw - bw - 16))
         else:
             x0 = 22 if side == "left" else pw - bw - 22
-        if used_side.get(side) is not None and y < used_side[side]:
-            y = used_side[side]
+        y = 22  # 앞 말풍선과 가로로 겹칠 때만 그 아래로 내린다
+        for bx0, bx1, by1 in boxes:
+            if x0 < bx1 + 12 and x0 + bw > bx0 - 12:
+                y = max(y, by1 + 14)
         box = (x0, y, x0 + bw, y + bh)
         if shout:
             _spiky(d, box)
@@ -485,14 +444,13 @@ def _bubbles(im: Image.Image, lines: list[dict], heads: dict, pw: int, ph: int) 
         for j, r in enumerate(rows):
             tw = d.textlength(r, font=f)
             d.text((x0 + (bw - tw) / 2, y + 20 + j * lh), r, font=f, fill=INK)
-        used_side[side] = y + bh + 30
-        y += int(bh * 0.55) + 18
+        boxes.append((x0, x0 + bw, y + bh))
 
 
 def _spiky(d, box):
     x0, y0, x1, y1 = box
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-    rx, ry = (x1 - x0) / 2 + 18, (y1 - y0) / 2 + 16
+    rx, ry = (x1 - x0) / 2 * 1.12 + 14, (y1 - y0) / 2 + 18
     pts = []
     n = 26
     for i in range(n):
@@ -554,29 +512,40 @@ def render_page(page: dict, seed: int = 0) -> Image.Image:
 
 
 def render_cover(panel: dict, series_title: str, ep_no: int, title: str, hook: str, seed: int = 0) -> Image.Image:
-    canvas = Image.new("RGB", (W, H), PAGE)
-    art_h = 900
-    # 표지는 가장 감정이 센 컷 + 핵심 대사 한 줄 (레퍼런스 피드백 2026-12-22)
-    img = render_panel(dict(panel, lines=panel.get("cover_lines", [])), W, art_h, seed=seed)
-    canvas.paste(img, (0, 0))
+    """제목을 맨 위에 크게 놓고 마지막 줄만 색을 바꾼다. 그 아래를 감정이 가장 센 컷으로 채운다.
+    (벤치마킹 2026-12-28: 썰툰 계정 네 곳의 표지가 모두 제목은 위, 인물은 아래였다)"""
+    canvas = Image.new("RGB", (W, H), (255, 255, 255))
     d = ImageDraw.Draw(canvas)
-    d.line([(0, art_h), (W, art_h)], fill=INK, width=6)
-    tag = clean(f"{series_title} {ep_no}화")
-    tf = font(40)
+    tag, tf = clean(f"{series_title} {ep_no}화"), font(38)
     tw = d.textlength(tag, font=tf)
-    d.rounded_rectangle((MARGIN, art_h + 40, MARGIN + tw + 50, art_h + 104), radius=32, fill=(255, 214, 0), outline=INK, width=4)
-    d.text((MARGIN + 25, art_h + 50), tag, font=tf, fill=INK)
-    big = font(80, sfx=True)
-    yy = art_h + 128
-    for r in wrap(d, title, big, W - 2 * MARGIN)[:2]:
-        d.text((MARGIN, yy), r, font=big, fill=INK)
-        yy += 96
-    hf = font(40)
-    d.text((MARGIN, yy + 6), clean(hook), font=hf, fill=(110, 106, 120))
-    nf = font(32)
-    label = "넘겨서 보기 >"
-    d.text((W - MARGIN - d.textlength(label, font=nf), H - 64), label, font=nf, fill=(150, 146, 160))
+    y = 48
+    d.rounded_rectangle(((W - tw) / 2 - 28, y, (W + tw) / 2 + 28, y + 62), radius=31, fill=(255, 214, 0), outline=INK, width=4)
+    d.text((W / 2, y + 31), tag, font=tf, fill=INK, anchor="mm")
+    y += 88
+    rows, size = _title_rows(d, title)
+    for i, r in enumerate(rows):
+        d.text((W / 2, y), r, font=font(size, sfx=True), fill=(222, 54, 44) if i == len(rows) - 1 else INK, anchor="ma")
+        y += int(size * 1.16)
+    d.text((W / 2, y + 8), clean(hook), font=font(40), fill=(104, 98, 112), anchor="ma")
+    y += 78
+    img = render_panel(dict(panel, lines=panel.get("cover_lines", [])), W, H - y, seed=seed)
+    canvas.paste(img, (0, y))
+    d.line([(0, y), (W, y)], fill=INK, width=6)
+    nf, label = font(32), "넘겨서 보기 >"
+    lw = d.textlength(label, font=nf)
+    d.rounded_rectangle((W - lw - 76, H - 84, W - 28, H - 28), radius=28, fill=(30, 28, 34))
+    d.text((W - 52 - lw, H - 56), label, font=nf, fill=WHITE_, anchor="lm")
     return canvas
+
+
+def _title_rows(d, title: str) -> tuple[list[str], int]:
+    """제목을 길이가 비슷한 두 줄로 나누고, 폭에 맞는 가장 큰 글자 크기를 고른다."""
+    words = clean(title).split(" ")
+    f = font(100, sfx=True)
+    options = [[" ".join(words[:i]), " ".join(words[i:])] for i in range(1, len(words))] or [[clean(title)]]
+    rows = min(options, key=lambda o: max(d.textlength(r, font=f) for r in o))
+    widest = max(d.textlength(r, font=f) for r in rows)
+    return rows, int(min(124, 100 * (W - 2 * MARGIN) / widest))
 
 
 def render_outro(channel: dict, teaser: str | None = None, ask: str | None = None) -> Image.Image:
