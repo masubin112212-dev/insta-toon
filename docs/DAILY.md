@@ -43,6 +43,7 @@
 - 메신저 컷: `{"chat": {"title": "...", "messages": [{"from": "them|me", "name": "단톡방 이름", "text": "...", "time": "14:00", "read": true}]}}`.
 - 회사 빌런 도감은 빌런마다 도감 카드로 소개한다: `{"dex": {"no": 2, "id": "park_villain", "name": "읽씹 장인", "sub": "옆 팀 박 대리", "stats": [["읽는 속도", 100]], "weak": "..."}}`.
 - 그림일기 컷(대치동 키즈용): `{"diary": {"day": "방학 1일째", "weather": "모름", "doodle": "academy|snow_outside|snowman", "text": "...", "note": "빨간 펜 한 줄(선택)"}}`. 새 그림은 comic.py 의 `_doodle` 에 추가한다.
+- 회상 컷은 `"tone": "memory"` 로 색을 뺀다. 괴롭힘은 장면으로 그리지 말고 흔적으로 보여준다: `"still": "bread_desk"` (cast 없이, 새 정물은 comic.py 의 `_still` 에 추가).
 - 두 사람이 말하는 컷은 왼쪽부터 읽히므로 먼저 말하는 인물을 cast 첫 번째(왼쪽)에 둔다.
 - `"ask": "유죄? 무죄?\n댓글로 판결해주세요"` 를 넣으면 마지막 장에 독자 질문 칸이 생긴다.
 - 페이지 5~6장, 장마다 컷 1~2개. 장마다 끝에 작은 웃음이나 반전을 둔다.

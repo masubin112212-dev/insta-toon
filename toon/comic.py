@@ -12,7 +12,7 @@ import math
 import random
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 from . import drawn, figure, scenes
 from .config import ROOT
@@ -449,6 +449,65 @@ def render_diary(di: dict, pw: int, ph: int, seed: int = 0) -> Image.Image:
     return im
 
 
+STILLS = ["bread_desk"]
+
+
+def _still(im: Image.Image, kind: str) -> None:
+    """인물 없이 남은 흔적만 보여주는 컷 (레퍼런스 피드백 2026-12-30: 가해 장면 대신 상처의 흔적).
+    bread_desk: 낙서된 책상 위에 놓인 빈 빵 봉지"""
+    w, h = im.size
+    d = ImageDraw.Draw(im)
+    lw = int(5 * S)
+    top, bot = h * 0.50, h * 0.86
+    desk = [(w * 0.20, top), (w * 0.80, top), (w * 0.92, bot), (w * 0.08, bot)]
+    d.polygon([(w * 0.08, bot), (w * 0.92, bot), (w * 0.92, bot + h * 0.07), (w * 0.08, bot + h * 0.07)],
+              fill=(176, 128, 84), outline=INK, width=lw)
+    d.rectangle((w * 0.12, bot + h * 0.07, w * 0.88, h), fill=(120, 96, 84))
+    d.polygon(desk, fill=(222, 178, 124), outline=INK, width=lw)
+    for t in (0.3, 0.62):  # 나뭇결
+        y = top + (bot - top) * t
+        d.line([(w * (0.20 - 0.12 * t) + 10 * S, y), (w * (0.80 + 0.12 * t) - 10 * S, y)], fill=(204, 158, 106), width=2 * S)
+    rng = random.Random(7)
+    for x, y, size, rot, text in ((0.28, 0.76, 0.085, 8, "안경"), (0.74, 0.60, 0.07, -10, "빵 사와"), (0.74, 0.79, 0.06, 5, "ㅋㅋㅋ")):
+        f = font(int(h * size))
+        t = Image.new("RGBA", (int(d.textlength(text, font=f)) + 20, int(f.size * 1.5)), (0, 0, 0, 0))
+        ImageDraw.Draw(t).text((10, 4), text, font=f, fill=(92, 66, 60, 230))
+        t = t.rotate(rot, expand=True, resample=Image.BICUBIC)
+        im.paste(t, (int(w * x - t.width / 2), int(h * y - t.height / 2)), t)
+    for cx, cy, k, col in ((0.42, 0.62, 1.0, (250, 214, 120)), (0.57, 0.69, 0.85, (244, 176, 160))):  # 구겨진 빈 봉지
+        bw, bh = w * 0.075 * k, h * 0.10 * k
+        x0, y0 = w * cx, h * cy
+        pts = []
+        for i in range(16):
+            a = 2 * math.pi * i / 16
+            q = rng.uniform(0.82, 1.12)
+            pts.append((x0 + bw * q * math.copysign(abs(math.cos(a)) ** 0.6, math.cos(a)),
+                        y0 + bh * q * math.copysign(abs(math.sin(a)) ** 0.6, math.sin(a))))
+        d.polygon(pts, fill=col, outline=INK, width=int(4 * S))
+        d.ellipse((x0 - bw * 0.42, y0 - bh * 0.46, x0 + bw * 0.42, y0 + bh * 0.46), fill=(255, 250, 236))
+        d.text((x0, y0), "빵", font=font(int(bh * 0.72)), fill=(150, 96, 60), anchor="mm")
+        for _ in range(3):
+            a = rng.uniform(0, 6.28)
+            d.line([(x0 + bw * 0.55 * math.cos(a), y0 + bh * 0.55 * math.sin(a)), (x0 + bw * 0.85 * math.cos(a + .2), y0 + bh * 0.85 * math.sin(a + .2))],
+                   fill=INK, width=2 * S)
+        for _ in range(6):  # 부스러기
+            ax, ay = x0 + rng.uniform(-1.6, 1.6) * bw, y0 + bh * rng.uniform(1.1, 1.5)
+            d.ellipse((ax - 3 * S, ay - 2 * S, ax + 3 * S, ay + 2 * S), fill=(168, 112, 66))
+
+
+def _memory(im: Image.Image) -> Image.Image:
+    """회상 컷: 색을 빼고 가장자리를 하얗게 흐려서 현재 장면과 구분한다 (2026-12-30)."""
+    w, h = im.size
+    tint = ImageOps.colorize(im.convert("L"), (52, 54, 78), (250, 247, 240))
+    im = Image.blend(im, tint, 0.78)
+    sw, sh = w // 4, h // 4
+    m = Image.new("L", (sw, sh), 0)
+    e = int(min(sw, sh) * 0.07)
+    ImageDraw.Draw(m).rounded_rectangle((e, e, sw - e, sh - e), radius=e * 3, fill=255)
+    m = m.filter(ImageFilter.GaussianBlur(e * 0.8)).resize((w, h), Image.BICUBIC)
+    return Image.composite(im, Image.new("RGB", (w, h), (255, 253, 248)), m)
+
+
 def render_panel(p: dict, pw: int, ph: int, seed: int = 0) -> Image.Image:
     """한 컷을 pw x ph 크기로 그린다 (말풍선 포함)."""
     if p.get("chat"):
@@ -489,8 +548,13 @@ def render_panel(p: dict, pw: int, ph: int, seed: int = 0) -> Image.Image:
         if m.get("mark", "none") != "none":
             draw_mark(ImageDraw.Draw(im), m["mark"], x * S, hy * S, R * S, -1 if flip else 1)
 
+    if p.get("still"):
+        _still(im, p["still"])
     im = wobble(im.convert("RGB"), amp=0.8 * S, seed=seed)
     im = im.resize((pw, ph), Image.LANCZOS)
+
+    if p.get("tone") == "memory":
+        im = _memory(im)
 
     heads = {m["id"]: (x, hy, R) for m, c, x, hy, R, k, chin in placements}
     _name_tags(im, placements, pw, ph)
@@ -513,6 +577,8 @@ def _name_tags(im: Image.Image, placements: list, pw: int, ph: int) -> None:
         x = cx + (-R * 1.05 - tw - 30 if flip else R * 1.05)
         x = min(max(x, 12), pw - tw - 42)
         y = min(max(hy + R * 0.35, 12), ph - 60)
+        if sum(1 for pl in placements if pl[0].get("tag")) > 1:  # 둘 다 이름표면 각자 가슴 아래에 놓아 겹치지 않게
+            x, y = min(max(cx - tw / 2 - 15, 12), pw - tw - 42), ph - f.size - 34
         d.rounded_rectangle((x, y, x + tw + 30, y + f.size + 18), radius=12, fill=(30, 28, 34))
         d.text((x + 15, y + 8), text, font=f, fill=(255, 255, 255))
 

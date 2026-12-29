@@ -1,5 +1,5 @@
 episode_count:
-  ex_iljin: 4
+  ex_iljin: 5
   daechi_kids: 4
   makjang_love: 2
   office_villain: 2
@@ -9,6 +9,7 @@ titles:
   - 팀장님이 내 책상에 빵을 두고 갔다
   - 팀장님은 빵값 장부를 갖고 있었다
   - 그때 그 일진 대장이 본부장으로 왔다
+  - 본부장이 된 일진이 또 심부름을 시켰다
   daechi_kids:
   - 초6인데 퇴근이 밤 10시입니다
   - 레벨테스트 성적표를 숨겼다
@@ -20,7 +21,7 @@ titles:
   office_villain:
   - 크리스마스 이브에 회식 잡는 부장님
   - 3일 읽씹 대리님, 3초 만에 답장
-next_series_index: 0
+next_series_index: 2
 published:
 - episode: 20261227-makjang_love-002
   url: https://www.instagram.com/p/DhblC8ZjX9r/

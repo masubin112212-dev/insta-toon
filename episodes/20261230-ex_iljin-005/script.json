@@ -1,0 +1,283 @@
+{
+  "series_id": "ex_iljin",
+  "title": "본부장이 된 일진이 또 심부름을 시켰다",
+  "hook": "13년 전엔 못 한 한마디를 했다",
+  "source": "original",
+  "cover": [
+    4,
+    2
+  ],
+  "cover_line": {
+    "speaker": "doyun_adult",
+    "text": "그런 심부름 하는 분 아닙니다"
+  },
+  "ask": "내 부끄러운 과거,\n회사에 먼저 말한다 vs 묻어둔다",
+  "teaser": "다음 화: 잘리기 전에, 내가 먼저 말하기로 했다",
+  "pages": [
+    {
+      "recap": "일진 대장이던 태호가 새 본부장으로 왔다. 민준의 표정이 굳었다.",
+      "panels": [
+        {
+          "narration": "첫 회의가 끝나자마자 본부장이 말했다.",
+          "background": "office",
+          "shot": "medium",
+          "cast": [
+            {
+              "id": "taeho_adult",
+              "expression": "smile",
+              "pose": "point",
+              "tag": "본부장 태호"
+            },
+            {
+              "id": "minjun_adult",
+              "expression": "neutral",
+              "pose": "stand",
+              "tag": "팀장 민준"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "taeho_adult",
+              "text": "안경! 아니, 김 팀장. 커피 좀."
+            }
+          ]
+        },
+        {
+          "shot": "close",
+          "fx": "focus",
+          "cast": [
+            {
+              "id": "taeho_adult",
+              "expression": "smirk"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "taeho_adult",
+              "text": "옛날 생각나고 좋잖아?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "narration": "13년 전, 민준이 책상에는 늘 빈 빵 봉지가 있었다.",
+          "background": "classroom",
+          "shot": "medium",
+          "still": "bread_desk",
+          "tone": "memory"
+        },
+        {
+          "narration": "모두가 봤다. 그리고 모두가 못 본 척했다.",
+          "background": "classroom",
+          "shot": "close",
+          "tone": "memory",
+          "cast": [
+            {
+              "id": "doyun_teen",
+              "expression": "sad"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "doyun_teen",
+              "text": "(나는 시키는 쪽이었고)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "narration": "민준 팀장이 말없이 일어났다.",
+          "background": "office",
+          "shot": "medium",
+          "cast": [
+            {
+              "id": "minjun_adult",
+              "expression": "tired",
+              "pose": "stand"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "minjun_adult",
+              "text": "...몇 잔이면 될까요."
+            }
+          ]
+        },
+        {
+          "shot": "close",
+          "fx": "gloom",
+          "cast": [
+            {
+              "id": "doyun_adult",
+              "expression": "shocked"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "doyun_adult",
+              "text": "(이번에도 보고만 있을 거야?)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "shot": "close",
+          "fx": "flash",
+          "cast": [
+            {
+              "id": "doyun_adult",
+              "expression": "angry"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "doyun_adult",
+              "text": "본부장님!!"
+            }
+          ],
+          "sfx": {
+            "text": "벌떡",
+            "x": 0.84,
+            "y": 0.72,
+            "rot": 10
+          }
+        },
+        {
+          "background": "office",
+          "shot": "medium",
+          "cast": [
+            {
+              "id": "doyun_adult",
+              "expression": "angry",
+              "pose": "stand"
+            },
+            {
+              "id": "taeho_adult",
+              "expression": "shocked",
+              "pose": "arms_crossed"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "doyun_adult",
+              "text": "팀장님은 그런 심부름 하는 분 아닙니다."
+            },
+            {
+              "speaker": "taeho_adult",
+              "text": "...뭐?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "narration": "13년이나 늦었지만, 처음으로 말렸다.",
+          "background": "office",
+          "shot": "close",
+          "cast": [
+            {
+              "id": "minjun_adult",
+              "expression": "shocked"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "minjun_adult",
+              "text": "(도윤 씨가... 나를?)"
+            }
+          ]
+        },
+        {
+          "narration": "그런데 퇴근길, 본부장이 나를 불러 세웠다.",
+          "background": "street_night",
+          "shot": "medium",
+          "cast": [
+            {
+              "id": "taeho_adult",
+              "expression": "smirk",
+              "pose": "stand"
+            },
+            {
+              "id": "doyun_adult",
+              "expression": "neutral",
+              "pose": "stand"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "taeho_adult",
+              "text": "착한 척은. 빵 심부름, 너도 시켰잖아."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "narration": "틀린 말이 아니었다.",
+          "shot": "close",
+          "fx": "gloom",
+          "cast": [
+            {
+              "id": "doyun_adult",
+              "expression": "sad"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "doyun_adult",
+              "text": "(...맞아. 나도 시켰어)"
+            }
+          ]
+        },
+        {
+          "shot": "close",
+          "fx": "focus",
+          "cast": [
+            {
+              "id": "taeho_adult",
+              "expression": "smirk"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "taeho_adult",
+              "text": "회사가 알면, 누가 먼저 잘릴까?"
+            }
+          ],
+          "sfx": {
+            "text": "두둥",
+            "x": 0.84,
+            "y": 0.72,
+            "rot": 10
+          }
+        }
+      ]
+    }
+  ],
+  "caption": "13년 만에 처음으로 말렸는데, 돌아온 건 협박이었습니다.\n본부장이 된 태호는 회의가 끝나자마자 민준 팀장에게 커피 심부름을 시켰어요.\n이번에는 도윤이 자리에서 일어났습니다. 그런데 태호의 말도 틀린 게 아니었어요. \"너도 시켰잖아.\"\n여러분이 도윤이라면 부끄러운 과거를 회사에 먼저 말할 건가요, 묻어둘 건가요?",
+  "hashtags": [
+    "#썰툰",
+    "#인스타툰",
+    "#전직일진입니다",
+    "#학창시절",
+    "#직장인공감",
+    "#본부장",
+    "#사과",
+    "#공감툰",
+    "#남의인생썰",
+    "#직장툰"
+  ]
+}
