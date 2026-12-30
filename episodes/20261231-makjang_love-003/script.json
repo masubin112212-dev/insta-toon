@@ -1,0 +1,283 @@
+{
+  "series_id": "makjang_love",
+  "title": "새해 1분 전, 남친 전처의 전화",
+  "hook": "남친은 절대 받지 말라고 했다",
+  "source": "original",
+  "cover": [
+    5,
+    2
+  ],
+  "cover_line": {
+    "speaker": "hyunwoo",
+    "text": "받지 마!!"
+  },
+  "ask": "딸이 있는 걸 2년 숨긴 남친,\n용서한다 vs 헤어진다",
+  "teaser": "다음 화: 이혼했다던 남친, 서류는 달랐다",
+  "pages": [
+    {
+      "recap": "2년 만난 남친 현우에게 숨겨둔 다섯 살 딸이 있었다.",
+      "panels": [
+        {
+          "background": "home",
+          "shot": "medium",
+          "cast": [
+            {
+              "id": "jiwoo",
+              "expression": "angry",
+              "pose": "stand"
+            },
+            {
+              "id": "hyunwoo",
+              "expression": "sad",
+              "pose": "stand"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "jiwoo",
+              "text": "그럼 지은이는 누군데?"
+            },
+            {
+              "speaker": "hyunwoo",
+              "text": "...전처야. 3년 전에 이혼했어."
+            }
+          ]
+        },
+        {
+          "shot": "close",
+          "fx": "focus",
+          "cast": [
+            {
+              "id": "jiwoo",
+              "expression": "shocked"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "jiwoo",
+              "text": "(결혼을... 했었다고?)"
+            }
+          ],
+          "sfx": {
+            "text": "쿵",
+            "x": 0.84,
+            "y": 0.72,
+            "rot": 10
+          }
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "narration": "어린 나이에 결혼했고, 오래 못 갔다고 했다.",
+          "background": "cafe",
+          "shot": "medium",
+          "tone": "memory",
+          "cast": [
+            {
+              "id": "jieun",
+              "expression": "sad",
+              "pose": "stand",
+              "tag": "전처 지은"
+            },
+            {
+              "id": "hyunwoo",
+              "expression": "sad",
+              "pose": "stand"
+            }
+          ]
+        },
+        {
+          "background": "home",
+          "shot": "close",
+          "cast": [
+            {
+              "id": "hyunwoo",
+              "expression": "cry"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "hyunwoo",
+              "text": "말하면 네가 떠날까 봐 무서웠어."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "shot": "close",
+          "fx": "gloom",
+          "cast": [
+            {
+              "id": "jiwoo",
+              "expression": "cry"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "jiwoo",
+              "text": "주말마다 출장이라던 것도 거짓말이야?"
+            }
+          ]
+        },
+        {
+          "narration": "하린이를 보러 간 거라고 했다. 이상하게 마음이 약해졌다.",
+          "background": "home",
+          "shot": "medium",
+          "cast": [
+            {
+              "id": "hyunwoo",
+              "expression": "sad",
+              "pose": "stand"
+            },
+            {
+              "id": "jiwoo",
+              "expression": "sad",
+              "pose": "stand"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "hyunwoo",
+              "text": "이제 진짜 숨기는 거 없어."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "narration": "12월 31일 밤 11시 58분. 나는 한 번만 믿기로 했다.",
+          "background": "street_night",
+          "shot": "medium",
+          "cast": [
+            {
+              "id": "jiwoo",
+              "expression": "smile",
+              "pose": "stand"
+            },
+            {
+              "id": "hyunwoo",
+              "expression": "smile",
+              "pose": "stand"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "jiwoo",
+              "text": "이번이 마지막이야."
+            },
+            {
+              "speaker": "hyunwoo",
+              "text": "고마워, 진짜로."
+            }
+          ]
+        },
+        {
+          "shot": "medium",
+          "fx": "sparkle",
+          "cast": [
+            {
+              "id": "jiwoo",
+              "expression": "smile",
+              "pose": "shrug"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "jiwoo",
+              "text": "(새해에는 좋은 일만 있겠지)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "narration": "그때, 내가 들고 있던 현우 폰이 울렸다.",
+          "call": {
+            "name": "지은",
+            "time": "오후 11:59",
+            "sfx": {
+              "text": "지이잉",
+              "x": 0.82,
+              "y": 0.2,
+              "rot": 10
+            }
+          }
+        },
+        {
+          "background": "street_night",
+          "shot": "medium",
+          "cast": [
+            {
+              "id": "jiwoo",
+              "expression": "shocked",
+              "pose": "phone"
+            },
+            {
+              "id": "hyunwoo",
+              "expression": "shocked",
+              "pose": "point"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "hyunwoo",
+              "text": "받지 마!!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "narration": "받지 말라니까, 받고 싶어졌다.",
+          "shot": "close",
+          "fx": "gloom",
+          "weight": 0.85,
+          "cast": [
+            {
+              "id": "jiwoo",
+              "expression": "neutral"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "jiwoo",
+              "text": "...여보세요?"
+            }
+          ]
+        },
+        {
+          "weight": 1.15,
+          "call": {
+            "name": "지은",
+            "timer": "00:03",
+            "say": "누구세요? 저 현우 씨 아내인데요."
+          }
+        }
+      ]
+    }
+  ],
+  "caption": "한 번만 믿어 보기로 한 지 1분 만에 전화가 왔습니다.\n현우는 지은이 3년 전에 이혼한 전처라고 했어요. 새해에는 숨기는 거 없기로 약속도 했고요.\n그런데 전화 너머의 지은은 자기를 전처라고 하지 않았습니다.\n딸이 있는 걸 2년 숨긴 남친, 여러분이라면 용서하나요, 헤어지나요?",
+  "hashtags": [
+    "#썰툰",
+    "#인스타툰",
+    "#연애가막장이됐다",
+    "#연애썰",
+    "#막장연애",
+    "#남친",
+    "#새해",
+    "#공감툰",
+    "#남의인생썰",
+    "#연애툰"
+  ]
+}

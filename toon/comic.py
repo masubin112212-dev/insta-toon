@@ -294,6 +294,60 @@ def render_chat(chat: dict, pw: int, ph: int) -> Image.Image:
     return im
 
 
+def render_call(call: dict, pw: int, ph: int) -> Image.Image:
+    """전화 화면 컷 (레퍼런스 피드백 2026-12-31: 벨이 울리는 순간에 끊는 감각 중단형 클리프행어).
+    call: {"name": "지은", "time": "오후 11:59"} 은 걸려 온 전화,
+          {"name": "지은", "timer": "00:03", "say": "상대의 말"} 은 통화 중 화면"""
+    im = Image.new("RGB", (pw, ph))
+    d = ImageDraw.Draw(im)
+    for y in range(ph):
+        t = y / ph
+        d.line([(0, y), (pw, y)], fill=(int(44 + 26 * t), int(48 + 14 * t), int(82 + 30 * t)))
+    cx = pw / 2
+    say = call.get("say")
+    live = bool(call.get("timer"))
+    R = int(ph * 0.12)
+    cy = int(ph * 0.21)
+    if not live:  # 벨이 울리는 물결
+        for i, col in ((3, (62, 66, 108)), (2, (76, 80, 126)), (1, (94, 98, 148))):
+            rr = R + i * R * 0.36
+            d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), fill=col)
+    d.ellipse((cx - R, cy - R, cx + R, cy + R), fill=(206, 212, 232))
+    d.ellipse((cx - R * .36, cy - R * .56, cx + R * .36, cy + R * .16), fill=(140, 148, 184))
+    d.pieslice((cx - R * .66, cy + R * .22, cx + R * .66, cy + R * 1.42), 180, 360, fill=(140, 148, 184))
+    d.text((cx, ph * 0.46), clean(call.get("name", "")), font=font(int(ph * 0.125), sfx=True), fill=WHITE_, anchor="mm")
+    sub = call["timer"] if live else "전화가 왔습니다  " + call.get("time", "")
+    d.text((cx, ph * 0.575), clean(sub), font=font(32), fill=(196, 202, 226), anchor="mm")
+
+    def button(x, y, r, col, down):
+        d.ellipse((x - r, y - r, x + r, y + r), fill=col, outline=WHITE_, width=4)
+        t = Image.new("RGBA", (int(r * 2), int(r * 2)), (0, 0, 0, 0))
+        q = ImageDraw.Draw(t)
+        q.arc((r * .5, r * .72, r * 1.5, r * 1.72), 200, 340, fill=WHITE_, width=int(r * .2))
+        for ex in (.56, 1.44):
+            q.rounded_rectangle((r * (ex - .17), r * .92, r * (ex + .17), r * 1.24), radius=int(r * .08), fill=WHITE_)
+        t = t.rotate(0 if down else 225, resample=Image.BICUBIC)
+        im.paste(t, (int(x - r), int(y - r)), t)
+
+    if say:
+        f = font(46)
+        rows = wrap(d, say, f, int(pw * 0.78))
+        lh, bw = int(f.size * 1.3), int(max(d.textlength(q, font=f) for q in rows) + 80)
+        bh = lh * len(rows) + 44
+        y0 = int(ph * 0.67)
+        d.polygon([(cx - 22, y0 + 4), (cx + 22, y0 + 4), (cx, y0 - 26)], fill=WHITE_)
+        d.rounded_rectangle((cx - bw / 2, y0, cx + bw / 2, y0 + bh), radius=36, fill=WHITE_)
+        for j, q in enumerate(rows):
+            d.text((cx, y0 + 22 + (j + 0.5) * lh), q, font=f, fill=INK, anchor="mm")
+    else:
+        br = int(ph * 0.1)
+        button(pw * 0.3, ph * 0.8, br, (226, 66, 62), True)
+        button(pw * 0.7, ph * 0.8, br, (66, 180, 104), False)
+    if call.get("sfx"):
+        _sfx(im, call["sfx"], pw, ph)
+    return im
+
+
 def render_dex(dex: dict, pw: int, ph: int, seed: int = 0) -> Image.Image:
     """빌런 도감 카드 컷 (레퍼런스 피드백 2026-12-28: 빌런을 뚜렷한 유형으로 캐릭터화).
     dex: {"no": 2, "id": "park_villain", "expression": "smirk", "name": "읽씹 장인", "sub": "옆 팀 박 대리",
@@ -512,6 +566,8 @@ def render_panel(p: dict, pw: int, ph: int, seed: int = 0) -> Image.Image:
     """한 컷을 pw x ph 크기로 그린다 (말풍선 포함)."""
     if p.get("chat"):
         return render_chat(p["chat"], pw, ph)
+    if p.get("call"):
+        return render_call(p["call"], pw, ph)
     if p.get("dex"):
         return render_dex(p["dex"], pw, ph, seed)
     if p.get("diary"):

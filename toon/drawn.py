@@ -117,6 +117,13 @@ CHARACTERS: dict[str, dict] = {
         "outfit": "trench", "top": (110, 130, 110), "inner": (250, 246, 236),
         "pants": (60, 60, 70), "shoes": (40, 36, 40),
     },
+    "jieun": {  # 현우의 전처 (3화부터)
+        "hair_len": 60, "bangs": "part",
+        "skin": (255, 224, 204), "hair": (34, 28, 36), "hair_style": "wavy",
+        "eyes": "narrow", "height": 1.02, "lashes": True,
+        "outfit": "trench", "top": (142, 62, 78), "inner": (250, 246, 240),
+        "pants": (50, 46, 56), "shoes": (30, 28, 32),
+    },
     # ---- 회사 빌런 시리즈
     "sujin": {  # 3년차 사원, 화자
         "skin": (255, 226, 206), "hair": (44, 36, 40), "hair_style": "ponytail",
