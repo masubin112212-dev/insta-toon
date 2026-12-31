@@ -1,0 +1,314 @@
+{
+  "series_id": "office_villain",
+  "title": "내 보고서로 과장님이 칭찬받았다",
+  "hook": "빌런 3호, 질문 하나에 무너졌다",
+  "source": "original",
+  "cover": [
+    2,
+    2
+  ],
+  "cover_override": {
+    "cast": [
+      {
+        "id": "sujin",
+        "expression": "angry",
+        "pose": "stand"
+      },
+      {
+        "id": "oh_villain",
+        "expression": "smile",
+        "pose": "shrug"
+      }
+    ]
+  },
+  "cover_line": {
+    "speaker": "oh_villain",
+    "text": "제가 밤새웠죠~"
+  },
+  "ask": "공 가로챈 오 과장님,\n유죄? 무죄? 댓글로 판결해주세요",
+  "teaser": "다음 화: 빌런 4호, 새벽 6시 단톡방 이사님",
+  "pages": [
+    {
+      "recap": "3일 읽씹하던 박 대리에게 자료를 받아낸 수진, 보고서를 완성했다.",
+      "panels": [
+        {
+          "narration": "회의실 화면에 내 보고서가 떴다. 그런데,",
+          "screen": {
+            "title": "하반기 매출 분석",
+            "by": "작성, 발표: 오 과장"
+          }
+        },
+        {
+          "shot": "close",
+          "fx": "focus",
+          "cast": [
+            {
+              "id": "sujin",
+              "expression": "shocked"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "sujin",
+              "text": "(제 이름은요...?)"
+            }
+          ],
+          "sfx": {
+            "text": "두둥",
+            "x": 0.84,
+            "y": 0.72,
+            "rot": 10
+          }
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "narration": "우리 회사 빌런 3호를 소개한다.",
+          "dex": {
+            "no": 3,
+            "id": "oh_villain",
+            "expression": "smirk",
+            "name": "공 가로채기",
+            "sub": "우리 팀 오 과장",
+            "stats": [
+              [
+                "복사",
+                100
+              ],
+              [
+                "붙여넣기",
+                100
+              ],
+              [
+                "양심",
+                2
+              ]
+            ],
+            "weak": "질문받는 순간"
+          }
+        },
+        {
+          "background": "office",
+          "shot": "medium",
+          "cast": [
+            {
+              "id": "oh_villain",
+              "expression": "smile",
+              "pose": "shrug"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "oh_villain",
+              "text": "제가 어제 밤새워 만들었습니다~"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "shot": "medium",
+          "fx": "flash",
+          "cast": [
+            {
+              "id": "boss_villain",
+              "expression": "smile",
+              "pose": "point",
+              "tag": "빌런 1호 부장님"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "boss_villain",
+              "text": "역시 오 과장! 승진감이야!"
+            }
+          ]
+        },
+        {
+          "narration": "밤새운 건 나였다. 새벽 1시 47분까지.",
+          "shot": "close",
+          "fx": "gloom",
+          "cast": [
+            {
+              "id": "sujin",
+              "expression": "tired"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "sujin",
+              "text": "(제 다크서클이 증거인데요)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "narration": "그런데 부장님이 숫자 하나를 가리켰다.",
+          "background": "office",
+          "shot": "medium",
+          "cast": [
+            {
+              "id": "boss_villain",
+              "expression": "neutral",
+              "pose": "point"
+            },
+            {
+              "id": "oh_villain",
+              "expression": "shocked",
+              "pose": "stand"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "boss_villain",
+              "text": "이 숫자, 어디서 나온 거야?"
+            },
+            {
+              "speaker": "oh_villain",
+              "text": "...네?"
+            }
+          ]
+        },
+        {
+          "shot": "close",
+          "fx": "focus",
+          "cast": [
+            {
+              "id": "oh_villain",
+              "expression": "shocked"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "oh_villain",
+              "text": "그, 그게... 엑셀에서요?"
+            }
+          ],
+          "sfx": {
+            "text": "삐질",
+            "x": 0.84,
+            "y": 0.72,
+            "rot": 10
+          }
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "narration": "그때, 뜻밖의 인물이 입을 열었다.",
+          "background": "office",
+          "shot": "medium",
+          "cast": [
+            {
+              "id": "park_villain",
+              "expression": "smile",
+              "pose": "point",
+              "tag": "빌런 2호 박 대리"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "park_villain",
+              "text": "그거 수진 씨가 3일 조른 자료인데요?"
+            }
+          ]
+        },
+        {
+          "narration": "나는 조용히 파일 정보를 눌렀다.",
+          "screen": {
+            "title": "파일 정보",
+            "mark": 1,
+            "rows": [
+              [
+                "파일 이름",
+                "매출분석_최종_진짜최종"
+              ],
+              [
+                "만든 사람",
+                "수진"
+              ],
+              [
+                "마지막 저장",
+                "오전 1:47"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "narration": "빌런이 빌런을 잡았다.",
+          "shot": "medium",
+          "fx": "cider",
+          "cast": [
+            {
+              "id": "sujin",
+              "expression": "smile",
+              "pose": "shrug"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "sujin",
+              "text": "설명은 제가 드릴게요~"
+            }
+          ],
+          "sfx": {
+            "text": "사이다",
+            "x": 0.85,
+            "y": 0.42,
+            "rot": -8,
+            "color": [
+              40,
+              150,
+              130
+            ]
+          }
+        },
+        {
+          "narration": "평화는 짧았다. 새해 첫날 새벽,",
+          "chat": {
+            "title": "우리 본부 전체방 (48)",
+            "messages": [
+              {
+                "from": "them",
+                "name": "이사님",
+                "text": "새해 복 많이 받으세요!",
+                "time": "오전 6:01"
+              },
+              {
+                "from": "them",
+                "name": "이사님",
+                "text": "다들 일어났죠? ^^",
+                "time": "오전 6:02"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "caption": "새벽 1시 47분까지 만든 보고서가 과장님 이름으로 발표됐습니다.\n칭찬도 승진 이야기도 전부 과장님 몫이었는데, 부장님 질문 하나에 분위기가 바뀌었어요.\n수진을 구해준 건 뜻밖에도 지난 화의 읽씹 장인 박 대리였습니다.\n공 가로챈 오 과장님, 유죄일까요 무죄일까요? 댓글로 판결해주세요. 새해 복 많이 받으세요!",
+  "hashtags": [
+    "#썰툰",
+    "#인스타툰",
+    "#우리회사빌런도감",
+    "#직장인공감",
+    "#회사생활",
+    "#보고서",
+    "#사이다",
+    "#공감툰",
+    "#남의인생썰",
+    "#직장툰"
+  ]
+}

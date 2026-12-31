@@ -144,6 +144,13 @@ CHARACTERS: dict[str, dict] = {
         "outfit": "cardigan", "top": (126, 164, 120), "inner": (250, 248, 238),
         "pants": (88, 84, 80), "shoes": (60, 50, 50), "lanyard": True,
     },
+    "oh_villain": {  # 빌런 3호, 우리 팀 오 과장 (공 가로채기)
+        "bangs": "part",
+        "skin": (252, 222, 200), "hair": (112, 62, 48), "hair_style": "bob",
+        "eyes": "narrow", "height": 1.03, "lashes": True,
+        "outfit": "suit", "top": (196, 150, 60), "inner": (252, 250, 244),
+        "pants": (70, 62, 60), "shoes": (40, 34, 34),
+    },
 }
 
 EXTRA_IDS = ["minjun_teen", "minjun_adult", "coworker", "classmate_boy", "classmate_girl", "teacher", "academy_kid"]

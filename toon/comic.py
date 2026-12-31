@@ -348,6 +348,56 @@ def render_call(call: dict, pw: int, ph: int) -> Image.Image:
     return im
 
 
+def render_screen(sc: dict, pw: int, ph: int) -> Image.Image:
+    """회의실 화면 컷 (레퍼런스 피드백 2027-01-01: 말싸움 대신 화면에 뜬 증거로 판을 뒤집는다).
+    발표 자료: {"title": "하반기 매출 분석", "by": "발표: 오 과장"}
+    파일 정보: {"title": "파일 정보", "rows": [["만든 사람", "수진"], ...], "mark": 0}  mark 는 빨간 동그라미를 칠 줄"""
+    im = Image.new("RGB", (pw, ph), (74, 78, 98))
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, ph * 0.9, pw, ph), fill=(54, 56, 72))
+    x0, y0, x1, y1 = int(pw * 0.09), int(ph * 0.06), int(pw * 0.91), int(ph * 0.86)
+    d.rectangle((x0 - 12, y0 - 12, x1 + 12, y1 + 12), fill=(38, 38, 50))
+    d.rectangle((x0, y0, x1, y1), fill=(253, 253, 250))
+    sw, sh = x1 - x0, y1 - y0
+    rows = sc.get("rows")
+    if rows:
+        bar = int(sh * 0.17)
+        d.rectangle((x0, y0, x1, y0 + bar), fill=(222, 228, 240))
+        d.text((x0 + 28, y0 + bar / 2), clean(sc.get("title", "")), font=font(34), fill=INK, anchor="lm")
+        cx, cy = x1 - 38, y0 + bar / 2
+        for a in (-1, 1):
+            d.line([(cx - 11, cy - 11 * a), (cx + 11, cy + 11 * a)], fill=INK, width=4)
+        f = font(36)
+        lw = max(d.textlength(clean(a), font=f) for a, _ in rows) + 40
+        step = (sh - bar - 20) / len(rows)
+        for i, (a, b) in enumerate(rows):
+            cy = y0 + bar + 10 + step * (i + 0.5)
+            if i:
+                d.line([(x0 + 28, cy - step / 2), (x1 - 28, cy - step / 2)], fill=(226, 226, 230), width=2)
+            d.text((x0 + 36, cy), clean(a), font=f, fill=(120, 118, 132), anchor="lm")
+            hot = sc.get("mark") == i
+            d.text((x0 + 36 + lw, cy), clean(b), font=font(44) if hot else f, fill=(214, 50, 44) if hot else INK, anchor="lm")
+            if hot:
+                tw = d.textlength(clean(b), font=font(44))
+                for k in (0, 5):  # 손으로 두 번 돌려 그린 동그라미
+                    d.arc((x0 + 8 + lw - k, cy - step * 0.46 + k, x0 + 64 + lw + tw + k, cy + step * 0.44), 200 + k * 6, 540 + k * 6,
+                          fill=(214, 50, 44), width=5)
+    else:
+        d.rectangle((x0, y0, x0 + 18, y1), fill=(70, 120, 200))
+        d.text((x0 + 56, y0 + sh * 0.2), clean(sc.get("title", "")), font=font(int(sh * 0.17), sfx=True), fill=INK, anchor="lm")
+        d.text((x0 + 58, y0 + sh * 0.42), clean(sc.get("by", "")), font=font(42), fill=(214, 50, 44), anchor="lm")
+        for i, v in enumerate((0.28, 0.4, 0.34, 0.52, 0.66)):  # 막대그래프
+            bx = x1 - 330 + i * 60
+            d.rectangle((bx, y1 - 36 - sh * v * 0.62, bx + 40, y1 - 36), fill=(250, 170, 80) if i == 4 else (150, 184, 226))
+        d.line([(x1 - 350, y1 - 34), (x1 - 24, y1 - 34)], fill=INK, width=4)
+        for i, w in enumerate((0.36, 0.3, 0.33)):
+            y = y0 + sh * (0.62 + i * 0.1)
+            d.rounded_rectangle((x0 + 58, y, x0 + 58 + sw * w, y + 12), radius=6, fill=(214, 216, 224))
+    if sc.get("sfx"):
+        _sfx(im, sc["sfx"], pw, ph)
+    return im
+
+
 def render_dex(dex: dict, pw: int, ph: int, seed: int = 0) -> Image.Image:
     """빌런 도감 카드 컷 (레퍼런스 피드백 2026-12-28: 빌런을 뚜렷한 유형으로 캐릭터화).
     dex: {"no": 2, "id": "park_villain", "expression": "smirk", "name": "읽씹 장인", "sub": "옆 팀 박 대리",
@@ -566,6 +616,8 @@ def render_panel(p: dict, pw: int, ph: int, seed: int = 0) -> Image.Image:
     """한 컷을 pw x ph 크기로 그린다 (말풍선 포함)."""
     if p.get("chat"):
         return render_chat(p["chat"], pw, ph)
+    if p.get("screen"):
+        return render_screen(p["screen"], pw, ph)
     if p.get("call"):
         return render_call(p["call"], pw, ph)
     if p.get("dex"):
