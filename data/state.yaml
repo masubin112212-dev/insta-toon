@@ -1,6 +1,6 @@
 episode_count:
   ex_iljin: 5
-  daechi_kids: 4
+  daechi_kids: 5
   makjang_love: 3
   office_villain: 3
 titles:
@@ -15,6 +15,7 @@ titles:
   - 레벨테스트 성적표를 숨겼다
   - 산타에게 학원 하나만 빼달라고 빌었다
   - 방학 일기에 학원만 적었더니
+  - 새해 목표를 엄마가 대신 정했다
   makjang_love:
   - 남친 폰에 내 절친 이름이 떴다
   - 남친 폰 속 '지은'의 정체
@@ -23,7 +24,7 @@ titles:
   - 크리스마스 이브에 회식 잡는 부장님
   - 3일 읽씹 대리님, 3초 만에 답장
   - 내 보고서로 과장님이 칭찬받았다
-next_series_index: 1
+next_series_index: 0
 published:
 - episode: 20261227-makjang_love-002
   url: https://www.instagram.com/p/DhblC8ZjX9r/

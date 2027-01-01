@@ -612,10 +612,76 @@ def _memory(im: Image.Image) -> Image.Image:
     return Image.composite(im, Image.new("RGB", (w, h), (255, 253, 248)), m)
 
 
+PLAN_COLORS = {"잠": (190, 200, 236), "밥": (255, 226, 160), "이동": (222, 222, 226), "특강": (246, 150, 140),
+               "학원": (250, 186, 130), "숙제": (252, 210, 120), "집안일": (200, 222, 190), "빨래": (200, 222, 190), "기다리기": (246, 176, 186),
+               "태우기": (222, 222, 226), "단톡방": (186, 214, 236), "숙제 검사": (252, 210, 120)}
+
+
+def render_plan(pl: dict, pw: int, ph: int, seed: int = 0) -> Image.Image:
+    """동그란 생활계획표 컷 (레퍼런스 피드백 2027-01-02: 아이와 어른의 사정을 같은 형식으로 나란히 보여준다).
+    pl: {"title": "서아의 하루", "hours": [["잠", 7], ["밥", 1], ...], "note": "오른쪽 아래 한 줄", "hot": "떡볶이", "hand": true}
+    hours 는 0시부터 차례대로, 합이 24. hot 은 빨갛게 강조할 칸, hand 는 손으로 그린 느낌."""
+    im = Image.new("RGB", (pw * S, ph * S), (255, 251, 236) if pl.get("hand") else (255, 255, 255))
+    d = ImageDraw.Draw(im)
+    R = (ph / 2 - 50) * S
+    cx, cy = (ph / 2 + 26) * S, ph / 2 * S
+    t0, flip = 0, False
+    for name, n in pl["hours"]:  # 강조할 작은 칸이 왼쪽이면 원을 오른쪽에 둬서 이름줄이 원을 가로지르지 않게 한다
+        flip = flip or (name == pl.get("hot") and n < 1 and t0 >= 12)
+        t0 += n
+    if flip:
+        cx = pw * S - cx
+    lw = 4 * S
+    lf = font(29 * S)
+    h = 0
+    hot_at = None
+    for name, n in pl["hours"]:
+        a0, a1 = h * 15 - 90, (h + n) * 15 - 90
+        hot = name == pl.get("hot")
+        col = (236, 72, 64) if hot else PLAN_COLORS.get(name, (232, 226, 240))
+        d.pieslice((cx - R, cy - R, cx + R, cy + R), a0, a1, fill=col, outline=INK, width=lw)
+        am = math.radians((a0 + a1) / 2)
+        if hot and n < 1:
+            hot_at = (cx + R * math.cos(am), cy + R * math.sin(am))
+        else:
+            k = 0.66 if n > 1.5 else 0.77
+            f = lf if n > 1.5 else font(23 * S)
+            d.text((cx + R * k * math.cos(am), cy + R * k * math.sin(am)), name, font=f, fill=WHITE_ if hot else INK, anchor="mm")
+        h += n
+    assert abs(h - 24) < 0.01, f"계획표 시간 합이 24가 아님: {h}"
+    d.ellipse((cx - R, cy - R, cx + R, cy + R), outline=INK, width=int(lw * 1.5))
+    for t in (0, 6, 12, 18):
+        a = math.radians(t * 15 - 90)
+        d.text((cx + (R + 23 * S) * math.cos(a), cy + (R + 23 * S) * math.sin(a)), str(t or 24), font=font(25 * S), fill=(120, 112, 124), anchor="mm")
+    x = 44 * S if flip else cx + R + 74 * S
+    wmax = (cx - R - 74 * S if flip else pw * S - 30 * S) - x
+    tf = font(50 * S, sfx=True)
+    y = 62 * S
+    for q in wrap(d, pl.get("title", ""), tf, wmax):
+        d.text((x, y), q, font=tf, fill=INK)
+        y += 62 * S
+    if hot_at:  # 작은 칸은 바깥으로 줄을 그어 이름을 적는다
+        ty = ph * 0.53 * S
+        end = x + d.textlength(pl["hot"], font=font(44 * S)) + 14 * S if flip else x - 14 * S
+        d.line([hot_at, (end, ty)], fill=(222, 54, 44), width=5 * S)
+        d.text((x, ty), pl["hot"], font=font(44 * S), fill=(222, 54, 44), anchor="lm")
+    nf = font(40 * S)
+    rows = wrap(d, pl.get("note", ""), nf, wmax)
+    y = (ph - 50) * S - 54 * S * len(rows)
+    for q in rows:
+        d.text((x, y), q, font=nf, fill=(222, 54, 44))
+        y += 54 * S
+    if pl.get("hand"):
+        im = wobble(im, amp=3.2 * S, seed=seed)
+    return im.resize((pw, ph), Image.LANCZOS)
+
+
 def render_panel(p: dict, pw: int, ph: int, seed: int = 0) -> Image.Image:
     """한 컷을 pw x ph 크기로 그린다 (말풍선 포함)."""
     if p.get("chat"):
         return render_chat(p["chat"], pw, ph)
+    if p.get("plan"):
+        return render_plan(p["plan"], pw, ph, seed)
     if p.get("screen"):
         return render_screen(p["screen"], pw, ph)
     if p.get("call"):

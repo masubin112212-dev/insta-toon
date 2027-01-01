@@ -1,0 +1,391 @@
+{
+  "series_id": "daechi_kids",
+  "title": "새해 목표를 엄마가 대신 정했다",
+  "hook": "그래서 나도 엄마 계획표를 그려봤다",
+  "source": "original",
+  "cover": [
+    2,
+    1
+  ],
+  "cover_override": {
+    "cast": [
+      {
+        "id": "seoa_mom",
+        "expression": "smile",
+        "pose": "point"
+      },
+      {
+        "id": "seoa",
+        "expression": "cry",
+        "pose": "stand"
+      }
+    ]
+  },
+  "cover_line": {
+    "speaker": "seoa_mom",
+    "text": "올해는 이대로만 하자!"
+  },
+  "ask": "어릴 적 방학 계획표,\n3일 지켰다 vs 3시간 지켰다",
+  "teaser": "다음 화: 유주가 학원을 전부 그만뒀다",
+  "pages": [
+    {
+      "recap": "방학 일기를 본 엄마가 하루를 쉬게 해줬다. 그리고 보강을 잡았다.",
+      "panels": [
+        {
+          "narration": "새해 아침, 냉장고에 새 계획표가 붙었다.",
+          "weight": 1.15,
+          "plan": {
+            "title": "서아의 새해 계획표",
+            "note": "화이팅! - 엄마",
+            "hours": [
+              [
+                "잠",
+                7
+              ],
+              [
+                "밥",
+                1
+              ],
+              [
+                "이동",
+                1
+              ],
+              [
+                "특강",
+                6
+              ],
+              [
+                "이동",
+                1
+              ],
+              [
+                "학원",
+                4
+              ],
+              [
+                "숙제",
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "shot": "close",
+          "fx": "focus",
+          "cast": [
+            {
+              "id": "seoa",
+              "expression": "shocked"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "seoa",
+              "text": "(노는 시간은 어디 있지?)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "background": "home",
+          "shot": "medium",
+          "cast": [
+            {
+              "id": "seoa_mom",
+              "expression": "smile",
+              "pose": "point"
+            },
+            {
+              "id": "seoa",
+              "expression": "tired",
+              "pose": "stand"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "seoa_mom",
+              "text": "새해 목표도 엄마가 정했어!"
+            },
+            {
+              "speaker": "seoa",
+              "text": "...내 목표인데?"
+            }
+          ]
+        },
+        {
+          "narration": "노는 시간을 물었더니, 이동 시간에 쉬면 된다고 했다.",
+          "shot": "close",
+          "fx": "gloom",
+          "cast": [
+            {
+              "id": "seoa",
+              "expression": "tired"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "seoa",
+              "text": "(셔틀버스가 내 놀이터구나)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "narration": "그래서 나도 물어봤다.",
+          "background": "home",
+          "shot": "medium",
+          "cast": [
+            {
+              "id": "seoa",
+              "expression": "neutral",
+              "pose": "stand"
+            },
+            {
+              "id": "seoa_mom",
+              "expression": "shocked",
+              "pose": "stand"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "seoa",
+              "text": "엄마 새해 목표는 뭐야?"
+            },
+            {
+              "speaker": "seoa_mom",
+              "text": "엄마? 엄마는..."
+            }
+          ]
+        },
+        {
+          "background": "home",
+          "shot": "close",
+          "cast": [
+            {
+              "id": "seoa_mom",
+              "expression": "sad"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "seoa_mom",
+              "text": "(...생각해본 적이 없네)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "narration": "그날 밤, 나는 엄마의 계획표를 그려봤다.",
+          "weight": 1.2,
+          "plan": {
+            "title": "엄마의 하루",
+            "hand": true,
+            "note": "엄마가 노는 시간: 0분",
+            "hours": [
+              [
+                "잠",
+                5
+              ],
+              [
+                "집안일",
+                2
+              ],
+              [
+                "밥",
+                1
+              ],
+              [
+                "태우기",
+                1
+              ],
+              [
+                "집안일",
+                3
+              ],
+              [
+                "단톡방",
+                3
+              ],
+              [
+                "태우기",
+                1
+              ],
+              [
+                "기다리기",
+                4
+              ],
+              [
+                "숙제 검사",
+                3
+              ],
+              [
+                "빨래",
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "shot": "close",
+          "fx": "tint",
+          "cast": [
+            {
+              "id": "seoa",
+              "expression": "sad"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "seoa",
+              "text": "(엄마도 노는 시간이 없네)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "narration": "다음 날, 엄마는 그 그림을 한참 들여다봤다.",
+          "background": "home",
+          "shot": "close",
+          "cast": [
+            {
+              "id": "seoa_mom",
+              "expression": "cry"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "seoa_mom",
+              "text": "(기다리기 4시간... 맞네)"
+            }
+          ]
+        },
+        {
+          "shot": "medium",
+          "fx": "sparkle",
+          "cast": [
+            {
+              "id": "seoa_mom",
+              "expression": "smile",
+              "pose": "stand"
+            },
+            {
+              "id": "seoa",
+              "expression": "smile",
+              "pose": "shrug"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "seoa_mom",
+              "text": "우리 30분씩 같이 놀자!"
+            },
+            {
+              "speaker": "seoa",
+              "text": "진짜지?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "narration": "새해 계획표에 처음으로 빨간 칸이 생겼다.",
+          "weight": 1.1,
+          "plan": {
+            "title": "진짜 새해 계획표",
+            "hand": true,
+            "hot": "떡볶이 30분",
+            "note": "엄마랑 나랑!",
+            "hours": [
+              [
+                "잠",
+                7
+              ],
+              [
+                "밥",
+                1
+              ],
+              [
+                "이동",
+                1
+              ],
+              [
+                "특강",
+                6
+              ],
+              [
+                "이동",
+                1
+              ],
+              [
+                "떡볶이 30분",
+                0.5
+              ],
+              [
+                "학원",
+                3.5
+              ],
+              [
+                "숙제",
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "narration": "그런데 첫날, 엄마가 가방에서 뭔가를 꺼냈다.",
+          "background": "cafe",
+          "shot": "medium",
+          "cast": [
+            {
+              "id": "seoa_mom",
+              "expression": "smile",
+              "pose": "point"
+            },
+            {
+              "id": "seoa",
+              "expression": "shocked",
+              "pose": "stand"
+            }
+          ],
+          "lines": [
+            {
+              "speaker": "seoa_mom",
+              "text": "떡볶이 하나에 단어 하나!"
+            },
+            {
+              "speaker": "seoa",
+              "text": "...놀자며?"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "caption": "초6 서아의 새해 계획표에는 노는 시간이 없었습니다.\n그래서 서아도 엄마의 하루를 계획표로 그려봤어요. 그랬더니 엄마가 노는 시간도 0분이었습니다.\n그림을 본 엄마가 하루 30분, 떡볶이 시간을 만들었는데... 마지막 장을 꼭 확인해주세요.\n여러분은 어릴 적 방학 계획표, 며칠이나 지켰나요?",
+  "hashtags": [
+    "#썰툰",
+    "#인스타툰",
+    "#대치동키즈생존기",
+    "#새해목표",
+    "#생활계획표",
+    "#겨울방학",
+    "#초등학생",
+    "#육아공감",
+    "#공감툰",
+    "#남의인생썰"
+  ]
+}
