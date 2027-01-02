@@ -213,6 +213,11 @@ def _place(c: dict, shot: str, n: int, pw: int, ph: int, zoom: float = 1.0, talk
         k, chin = min(ph * 0.36, pw * (0.30 if n > 1 else 0.34)) / 200, 0.62
     else:
         k, chin = min(ph * 0.25, pw * 0.24) / 200, 0.50
+    if ph > 1000:  # 꽉 찬 한 컷 페이지는 얼굴을 더 크게
+        if shot == "close":
+            k, chin = pw * 0.60 / 200, 0.84
+        elif shot == "medium":
+            k = pw * (0.33 if n > 1 else 0.46) / 200
     k *= zoom
     chin = (chin + (0.05 if talk > 1 and shot != "close" else 0)) * ph  # 대사가 많으면 조금 내려 자리를 만든다
     if ph > 700 and shot != "close":  # 세로로 긴 컷은 인물을 아래로 내려 빈 바닥을 줄인다
@@ -732,7 +737,7 @@ def render_panel(p: dict, pw: int, ph: int, seed: int = 0) -> Image.Image:
 
     heads = {m["id"]: (x, hy, R) for m, c, x, hy, R, k, chin in placements}
     _name_tags(im, placements, pw, ph)
-    _bubbles(im, p.get("lines", []), heads, pw, ph)
+    _bubbles(im, p.get("lines", []), heads, pw, ph, p.get("_top", 22))
     if p.get("sfx"):
         _sfx(im, p["sfx"], pw, ph)
     return im
@@ -757,9 +762,9 @@ def _name_tags(im: Image.Image, placements: list, pw: int, ph: int) -> None:
         d.text((x + 15, y + 8), text, font=f, fill=(255, 255, 255))
 
 
-def _bubbles(im: Image.Image, lines: list[dict], heads: dict, pw: int, ph: int) -> None:
+def _bubbles(im: Image.Image, lines: list[dict], heads: dict, pw: int, ph: int, top: int = 22) -> None:
     d = ImageDraw.Draw(im)
-    f = font(40 if ph > 700 else 36)
+    f = font(50 if ph > 1000 else 40 if ph > 700 else 36)
     boxes = []
     pair = len({ln.get("speaker") for ln in lines[:3]} & set(heads)) > 1  # 두 사람이 말하면 좌우 반씩 쓴다
     for i, ln in enumerate(lines[:3]):
@@ -785,7 +790,7 @@ def _bubbles(im: Image.Image, lines: list[dict], heads: dict, pw: int, ph: int) 
             x0 = int(min(max(hx - bw / 2 + (-60 if side == "left" else 60), 16), pw - bw - 16))
         else:
             x0 = 22 if side == "left" else pw - bw - 22
-        y = 22  # 앞 말풍선과 가로로 겹칠 때만 그 아래로 내린다
+        y = top  # 앞 말풍선과 가로로 겹칠 때만 그 아래로 내린다
         for bx0, bx1, by1 in boxes:
             if x0 < bx1 + 12 and x0 + bw > bx0 - 12:
                 y = max(y, by1 + 14)
@@ -845,10 +850,28 @@ def _sfx(im, sfx: dict, pw: int, ph: int) -> None:
 
 
 # ---------------------------------------------------------------- 페이지
+def _full_page(p: dict, seed: int = 0) -> Image.Image:
+    """한 장을 한 컷으로 꽉 채우고 내레이션은 그림 위 상자에 적는다.
+    (벤치마킹 2027-01-02: 반응이 큰 인스타툰은 한 장에 한 컷, 큰 글씨, 화면을 채운 얼굴이었다)"""
+    nf = font(48)
+    rows = wrap(ImageDraw.Draw(Image.new("RGB", (8, 8))), p.get("narration", ""), nf, W - 190) if p.get("narration") else []
+    top = 48 + (len(rows) * 62 + 40 + 34 if rows else 0)
+    im = render_panel(dict(p, _top=top), W, H, seed=seed * 10)
+    if rows:
+        d = ImageDraw.Draw(im)
+        bw = max(d.textlength(r, font=nf) for r in rows) + 72
+        d.rectangle(((W - bw) / 2, 48, (W + bw) / 2, 48 + len(rows) * 62 + 36), fill=(255, 253, 248), outline=INK, width=5)
+        for j, r in enumerate(rows):
+            d.text((W / 2, 48 + 18 + 31 + j * 62), r, font=nf, fill=INK, anchor="mm")
+    return im
+
+
 def render_page(page: dict, seed: int = 0) -> Image.Image:
     canvas = Image.new("RGB", (W, H), PAGE)
     d = ImageDraw.Draw(canvas)
     panels = page["panels"]
+    if page.get("full"):
+        return _full_page(panels[0], seed)
     nf = font(40)
     inner_w = W - 2 * MARGIN
     # 내레이션 높이 먼저 계산
